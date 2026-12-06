@@ -447,10 +447,12 @@ function homeView(editions: Edition[], byEdition: Map<string, Task[]>): string {
       const done = solvedOf(tasks).length
       return `<li><a class="edition-card" href="#${e.id}">
           <div class="edition-snaps" aria-hidden="true">${solvedOf(tasks).slice(0, 4).map((t) => `<span class="snap" data-snap="${slug(t)}"></span>`).join('')}</div>
-          <small>${esc(E.dates)}</small>
-          <b>${esc(E.title)}</b>
-          <span class="theme">${esc(E.theme)}</span>
-          <span class="count">${done === tasks.length ? count(done, 'task', 'feladat') : tr(`${done} of ${tasks.length} tasks so far`, `eddig ${done}/${tasks.length} feladat`)}</span>
+          <div class="edition-text">
+            <small>${esc(E.dates)}</small>
+            <b>${esc(E.title)}</b>
+            <span class="theme">${esc(E.theme)}</span>
+            <span class="count">${done === tasks.length ? count(done, 'task', 'feladat') : tr(`${done} of ${tasks.length} tasks so far`, `eddig ${done}/${tasks.length} feladat`)}</span>
+          </div>
         </a></li>`
     })
     .join('\n        ')

@@ -122,16 +122,24 @@ code { font-family: var(--font-mono); font-size: 0.86em; background: var(--surfa
   .bestof { margin-block: 14px; }
 }
 .home-main h2, .bestof h2 { font-family: var(--font-display); font-weight: 600; font-size: 22px; margin: 6px 0 0; }
-.edition-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
-.edition-card { display: grid; gap: 2px; height: 100%; padding: 10px 10px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface);
-  color: var(--fg); text-decoration: none; transition: border-color .15s; }
-.edition-card:hover { border-color: var(--accent); }
-.edition-card > :not(.edition-snaps) { padding-inline: 6px; }
-.edition-snaps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-bottom: 8px; }
+.edition-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+/* A card: an edge-to-edge picture strip on a tinted band, a divider, then a tight text block that ends
+   in a "N tasks →" pill, so each card reads as one clickable unit. */
+.edition-card { display: grid; grid-template-rows: auto 1fr; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface);
+  color: var(--fg); text-decoration: none; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 4px 14px rgba(16, 24, 40, 0.07); transition: border-color .15s, box-shadow .15s, transform .15s; }
+.edition-card:hover { border-color: var(--accent); box-shadow: 0 2px 4px rgba(16, 24, 40, 0.08), 0 8px 22px rgba(16, 24, 40, 0.12); transform: translateY(-1px); }
+.edition-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.edition-snaps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 8px; background: var(--cell); border-bottom: 1px solid var(--line); }
+.edition-snaps .snap { background: var(--surface); border-radius: var(--r-sm); box-shadow: 0 0 0 1px var(--line); }
+.edition-text { display: grid; align-content: start; gap: 2px; padding: 10px 14px 14px; }
 .edition-card small { font: 500 11px var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .edition-card b { font-family: var(--font-display); font-weight: 600; font-size: 19px; line-height: 1.2; }
-.edition-card .theme { color: var(--muted); font-size: 14px; }
-.edition-card .count { color: var(--accent-text); font-size: 13px; font-weight: 500; margin-top: 2px; }
+.edition-card .theme { color: var(--muted); font-size: 14px; line-height: 1.35; }
+.edition-card .count { justify-self: start; margin-top: 8px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font-size: 13px; font-weight: 600; }
+.edition-card .count::after { content: " \2192"; }
+.edition-card:hover .count { background: var(--accent); color: var(--on-accent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .edition-card { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 16px rgba(0, 0, 0, 0.35); } }
+:root[data-theme="dark"] .edition-card { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 16px rgba(0, 0, 0, 0.35); }
 
 .snap { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r); background: var(--bg); min-width: 0; }
 .snap > svg, .snap > img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 3px; }
@@ -389,59 +397,75 @@ svg text { font-family: var(--font-body); }
           <ul class="edition-grid">
         <li><a class="edition-card" href="#2026">
           <div class="edition-snaps" aria-hidden="true"><span class="snap" data-snap="2026-1"></span><span class="snap" data-snap="2026-2"></span><span class="snap" data-snap="2026-3"></span></div>
-          <small>16–20 November 2026</small>
-          <b>CoderGames 2026</b>
-          <span class="theme">Coder Grand Prix</span>
-          <span class="count">3 of 5 tasks so far</span>
+          <div class="edition-text">
+            <small>16–20 November 2026</small>
+            <b>CoderGames 2026</b>
+            <span class="theme">Coder Grand Prix</span>
+            <span class="count">3 of 5 tasks so far</span>
+          </div>
         </a></li>
         <li><a class="edition-card" href="#2025">
           <div class="edition-snaps" aria-hidden="true"><span class="snap" data-snap="2025-1"></span><span class="snap" data-snap="2025-2"></span><span class="snap" data-snap="2025-3"></span><span class="snap" data-snap="2025-4"></span></div>
-          <small>2025</small>
-          <b>CoderGames 2025</b>
-          <span class="theme">Halloween</span>
-          <span class="count">4 tasks</span>
+          <div class="edition-text">
+            <small>2025</small>
+            <b>CoderGames 2025</b>
+            <span class="theme">Halloween</span>
+            <span class="count">4 tasks</span>
+          </div>
         </a></li>
         <li><a class="edition-card" href="#2025-women">
           <div class="edition-snaps" aria-hidden="true"><span class="snap" data-snap="2025-women-1"></span><span class="snap" data-snap="2025-women-2"></span><span class="snap" data-snap="2025-women-3"></span><span class="snap" data-snap="2025-women-4"></span></div>
-          <small>31 March – 4 April 2025</small>
-          <b>CoderGames for Women 2025</b>
-          <span class="theme">Journeys across Europe</span>
-          <span class="count">5 tasks</span>
+          <div class="edition-text">
+            <small>31 March – 4 April 2025</small>
+            <b>CoderGames for Women 2025</b>
+            <span class="theme">Journeys across Europe</span>
+            <span class="count">5 tasks</span>
+          </div>
         </a></li>
         <li><a class="edition-card" href="#2024">
           <div class="edition-snaps" aria-hidden="true"><span class="snap" data-snap="2024-1"></span><span class="snap" data-snap="2024-2"></span><span class="snap" data-snap="2024-3"></span><span class="snap" data-snap="2024-4"></span></div>
-          <small>2024</small>
-          <b>CoderGames 2024</b>
-          <span class="theme">Guess the country</span>
-          <span class="count">5 tasks</span>
+          <div class="edition-text">
+            <small>2024</small>
+            <b>CoderGames 2024</b>
+            <span class="theme">Guess the country</span>
+            <span class="count">5 tasks</span>
+          </div>
         </a></li>
         <li><a class="edition-card" href="#2023">
           <div class="edition-snaps" aria-hidden="true"><span class="snap" data-snap="2023-1"></span><span class="snap" data-snap="2023-2"></span><span class="snap" data-snap="2023-3"></span><span class="snap" data-snap="2023-4"></span></div>
-          <small>2023</small>
-          <b>CoderGames 2023</b>
-          <span class="theme">Stories: passwords, fairy tales, a rescue and a rocket</span>
-          <span class="count">5 tasks</span>
+          <div class="edition-text">
+            <small>2023</small>
+            <b>CoderGames 2023</b>
+            <span class="theme">Stories: passwords, fairy tales, a rescue and a rocket</span>
+            <span class="count">5 tasks</span>
+          </div>
         </a></li>
         <li><a class="edition-card" href="#2022">
           <div class="edition-snaps" aria-hidden="true"><span class="snap" data-snap="2022-1"></span><span class="snap" data-snap="2022-2"></span><span class="snap" data-snap="2022-3"></span><span class="snap" data-snap="2022-4"></span></div>
-          <small>2022</small>
-          <b>CoderGames 2022</b>
-          <span class="theme">Number puzzles and a graph finale</span>
-          <span class="count">5 tasks</span>
+          <div class="edition-text">
+            <small>2022</small>
+            <b>CoderGames 2022</b>
+            <span class="theme">Number puzzles and a graph finale</span>
+            <span class="count">5 tasks</span>
+          </div>
         </a></li>
         <li><a class="edition-card" href="#2021">
           <div class="edition-snaps" aria-hidden="true"><span class="snap" data-snap="2021-1"></span><span class="snap" data-snap="2021-2"></span><span class="snap" data-snap="2021-3"></span><span class="snap" data-snap="2021-4"></span></div>
-          <small>2021</small>
-          <b>CoderGames 2021</b>
-          <span class="theme">Classic algorithms</span>
-          <span class="count">5 tasks</span>
+          <div class="edition-text">
+            <small>2021</small>
+            <b>CoderGames 2021</b>
+            <span class="theme">Classic algorithms</span>
+            <span class="count">5 tasks</span>
+          </div>
         </a></li>
         <li><a class="edition-card" href="#2020">
           <div class="edition-snaps" aria-hidden="true"><span class="snap" data-snap="2020-1"></span><span class="snap" data-snap="2020-2"></span><span class="snap" data-snap="2020-3"></span><span class="snap" data-snap="2020-4"></span></div>
-          <small>2020</small>
-          <b>CoderGames 2020</b>
-          <span class="theme">Logic puzzles and first algorithms</span>
-          <span class="count">5 tasks</span>
+          <div class="edition-text">
+            <small>2020</small>
+            <b>CoderGames 2020</b>
+            <span class="theme">Logic puzzles and first algorithms</span>
+            <span class="count">5 tasks</span>
+          </div>
         </a></li>
           </ul>
           <h2>All tasks</h2>

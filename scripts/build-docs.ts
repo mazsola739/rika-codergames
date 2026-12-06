@@ -688,8 +688,7 @@ ${body}
   return { page, body, description }
 }
 
-const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">`
+const FONTS = `<link rel="stylesheet" href="fonts/fonts.css">`
 const ICON = `data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23e20074%27/%3E%3Cpath d=%27M11.5 4.5h-5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h5%27 stroke=%27white%27 stroke-width=%272%27 fill=%27none%27/%3E%3C/svg%3E`
 
 mkdirSync(join(ROOT, 'docs'), { recursive: true })

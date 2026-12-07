@@ -340,3 +340,21 @@ svg text { font-family: var(--font-body); }
 /* Hungarian page: a quiet, always visible note that the translation is machine-made */
 .mt-note { position: fixed; right: 12px; bottom: 12px; z-index: 20; margin: 0; pointer-events: none; font-size: 12px; line-height: 1.4; color: var(--muted);
   background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 3px 9px; opacity: 0.85; }
+
+/* The edition cards stand off the page more: a firmer edge and shadow on a slightly deeper page grey;
+   on touch screens, where nothing hovers, the task count is already the solid button it turns into. */
+:root:not([data-theme="dark"]) { --bg: #eceff3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0e1116; } }
+:root[data-theme="dark"] { --bg: #0e1116; }
+.edition-card { border-color: color-mix(in srgb, var(--line) 70%, var(--muted)); box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08), 0 6px 18px rgba(16, 24, 40, 0.10); }
+.edition-card .count { border-radius: var(--r-sm); }
+@media (hover: none) { .edition-card .count { background: var(--accent); color: var(--on-accent); } }
+
+/* Phones: the brand on one line, the links in one row under it (scrolling sideways if they must). */
+@media (max-width: 640px) {
+  .topbar .wrap { flex-wrap: wrap; row-gap: 2px; padding-block: 8px 4px; }
+  .brandmark { font-size: 16px; white-space: nowrap; }
+  .topbar .actions { flex-wrap: nowrap; width: calc(100% + 16px); margin-inline: -8px; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .topbar .pill { height: 32px; padding: 0 9px; }
+  .topbar .pill.icon { width: 32px; padding: 0; margin-left: auto; }
+}

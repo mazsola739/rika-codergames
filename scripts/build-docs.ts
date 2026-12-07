@@ -187,6 +187,8 @@ const HEAD_LINES = 100_000
 interface Play {
   input: string | null
   expected: string
+  /** The output itself names the country (2026/4), so the country isn't left out of it. */
+  hasCountry: boolean
   lines: number
   inputLines: number
   /** Size of the real input in MB, when the playground only uses its start. */
@@ -236,6 +238,7 @@ function preparePlay(t: Task) {
     input: input ? `play/${s}.in.txt` : null,
     expected: `play/${s}.out.txt`,
     lines: expected.split('\n').length,
+    hasCountry: /^COUNTRY=/m.test(expected),
     inputLines: input ? readFileSync(input, 'utf8').split('\n').filter((l) => l.trim()).length : 0,
     cutMB,
     multi: t.check === 'custom',
@@ -280,8 +283,8 @@ function playground(t: Task): string {
           <div class="pg-head">
             <h3 id="pg-${s}">${tr('Your turn', 'Te jössz')}</h3>
             <p>${tr(
-              `Write <code>solve(input)</code> in JavaScript and run it on the real input, right here in your browser. The answer is ${size}${t.country ? ', without the country' : ''}.`,
-              `Írd meg a <code>solve(input)</code> függvényt JavaScriptben, és futtasd a valódi bemeneten, itt a böngészőben. A válasz ${size}${t.country ? ', az ország nélkül' : ''}.`,
+              `Write <code>solve(input)</code> in JavaScript and run it on the real input, right here in your browser. The answer is ${size}${t.country && !p.hasCountry ? ', without the country' : ''}.`,
+              `Írd meg a <code>solve(input)</code> függvényt JavaScriptben, és futtasd a valódi bemeneten, itt a böngészőben. A válasz ${size}${t.country && !p.hasCountry ? ', az ország nélkül' : ''}.`,
             )}</p>
           </div>
           ${inputInfo}
@@ -647,15 +650,37 @@ ${LANG === 'hu' ? '<p class="mt-note" role="note">AI-fordítás, a finomítása 
   ${homeView(editions, byEdition)}
   ${editions.map((e) => editionView(e, byEdition.get(e.id)!)).join('')}
   ${aboutView(editions, byEdition)}
+  <!-- Like the footers of my other project pages: years and stack, a joke line, then the links. -->
   <footer class="site-foot">
     <div class="wrap">
-      <p><b>© 2026 <a href="https://github.com/mazsola739" target="_blank" rel="noopener">mazsola739</a></b> · ${tr(
-        'Task statements summarised in my own words; <a href="#about">sources</a>',
-        'A feladatleírásokat saját szavaimmal foglaltam össze; <a href="#about">források</a>',
+      <p>2020–2026 · TypeScript, Node.js, Canvas</p>
+      <p>${tr(
+        'Seven years of puzzles, one bug the organisers missed in 93 maps out of 103, and no prize for finding it.',
+        'Hét év fejtörői, egy hiba, ami a szervezők 103 térképéből 93-at elrontott, és senki nem kapott érte díjat.',
       )}</p>
-      <p><a href="https://mazsola739.github.io/mazsola739/" target="_blank" rel="noopener">mazsola739</a> · ${tr('Not an official Telekom page.', 'Nem hivatalos Telekom-oldal.')}</p>
+      <p class="foot-note">${tr(
+        'Task statements summarised in my own words (<a href="#about">sources</a>). Not an official Telekom page.',
+        'A feladatleírásokat saját szavaimmal foglaltam össze (<a href="#about">források</a>). Nem hivatalos Telekom-oldal.',
+      )}</p>
+      <div><a href="https://mazsola739.github.io/mazsola739/" target="_blank" rel="noopener">${tr('Portfolio', 'Portfólió')}</a> · <a href="${REPO}" target="_blank" rel="noopener">GitHub</a> · <button type="button" class="linkbtn" id="contactOpen">${tr('Contact me', 'Írj nekem')}</button></div>
     </div>
   </footer>
+  <dialog id="contact" class="contact" aria-labelledby="contactTitle">
+    <button type="button" class="contact-close" id="contactClose" aria-label="${tr('Close', 'Bezárás')}">&times;</button>
+    <h2 id="contactTitle">${tr('Drop me a line', 'Írj pár sort')}</h2>
+    <p class="lead">${tr("A question, an idea or just a hello – my inbox isn't picky.", 'Kérdés, ötlet vagy csak egy szia – a postafiókom nem válogatós.')}</p>
+    <form id="contactForm" data-sending="${tr('Sending…', 'Küldés…')}" data-send="${tr('Send message', 'Üzenet küldése')}" data-sent="${tr("Thank you! Your message is on its way, I'll write back soon.", 'Köszönöm! Az üzeneted úton van, hamarosan válaszolok.')}" data-failed="${tr("Sorry, the message couldn't be sent. Please try again a bit later.", 'Bocsi, az üzenetet nem sikerült elküldeni. Próbáld újra kicsit később.')}">
+      <label>${tr('Name', 'Név')} <input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>E-mail <input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+      <label>${tr('Message', 'Üzenet')} <textarea name="message" required maxlength="5000"></textarea></label>
+      <input class="botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="send-row">
+        <p class="status" id="contactStatus" role="status"></p>
+        <button type="submit" class="pill send" id="contactSend">${tr('Send message', 'Üzenet küldése')}</button>
+      </div>
+      <p class="small">${tr('Your message reaches me through Web3Forms. I only use your name and e-mail address to reply.', 'Az üzeneted a Web3Formson keresztül jut el hozzám. A neved és az e-mail-címed csak a válaszhoz használom.')}</p>
+    </form>
+  </dialog>
 </main>
 <script>
 ${SCRIPT}

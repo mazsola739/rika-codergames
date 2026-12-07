@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="All 37 published CoderGames tasks (2020–2026) by Deutsche Telekom IT Solutions, solved in TypeScript, visualised and explained.">
+<meta name="description" content="All 39 published CoderGames tasks (2020–2026) by Deutsche Telekom IT Solutions, solved in TypeScript, visualised and explained.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23e20074%27/%3E%3Cpath d=%27M11.5 4.5h-5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h5%27 stroke=%27white%27 stroke-width=%272%27 fill=%27none%27/%3E%3C/svg%3E">
 <link rel="alternate" hreflang="en" href="https://mazsola739.github.io/rika-codergames/">
 <link rel="alternate" hreflang="hu" href="https://mazsola739.github.io/rika-codergames/hu.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CoderGames Solutions">
-<meta property="og:description" content="All 37 published CoderGames tasks (2020–2026) by Deutsche Telekom IT Solutions, solved in TypeScript, visualised and explained.">
+<meta property="og:description" content="All 39 published CoderGames tasks (2020–2026) by Deutsche Telekom IT Solutions, solved in TypeScript, visualised and explained.">
 <meta property="og:url" content="https://mazsola739.github.io/rika-codergames/">
 <title>CoderGames Solutions</title>
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -266,11 +266,33 @@ th { font-weight: 500; color: var(--muted); font-size: 12px; text-transform: upp
 /* Snapshots are made by rendering a visualisation off screen. */
 .snap-tmp { position: absolute; left: -10000px; top: 0; width: 720px; visibility: hidden; pointer-events: none; }
 
-footer.site-foot { border-top: 1px solid var(--line); padding-block: 10px 14px; color: var(--muted); font-size: 13px; }
-footer.site-foot .wrap { display: flex; flex-wrap: wrap; gap: 2px 24px; justify-content: space-between; }
-footer.site-foot b { color: var(--fg); font-weight: 500; }
-footer.site-foot a { color: inherit; text-decoration: none; }
-footer.site-foot a:hover { color: var(--accent-text); text-decoration: underline; }
+footer.site-foot { border-top: 1px solid var(--line); padding-block: 18px 22px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+footer.site-foot .wrap { display: grid; gap: 4px; justify-items: center; text-align: center; }
+footer.site-foot p { margin: 0; text-wrap: balance; }
+footer.site-foot .foot-note { font-size: 12px; opacity: 0.85; }
+footer.site-foot a, footer.site-foot .linkbtn { color: var(--fg); font-weight: 500; text-decoration: none; }
+footer.site-foot a:hover, footer.site-foot .linkbtn:hover { color: var(--accent-text); text-decoration: underline; }
+.linkbtn { appearance: none; border: 0; padding: 0; background: none; font: inherit; cursor: pointer; }
+@media (max-width: 640px) { footer.site-foot { font-size: 12px; } }
+/* The Hungarian page keeps its AI-translation note pinned at the bottom: the footer leaves room for it. */
+body:has(.mt-note) footer.site-foot { padding-bottom: 60px; }
+/* The Contact me window: a card of the site, with its pill buttons. */
+.contact { width: min(28rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--fg); box-shadow: 0 10px 40px rgba(16, 24, 40, 0.25); }
+.contact::backdrop { background: rgba(5, 11, 26, 0.55); }
+.contact h2 { margin: 0 40px 4px 0; font: 600 20px var(--font-display); }
+.contact .lead { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+.contact label { display: grid; gap: 4px; margin-bottom: 12px; font-size: 13px; font-weight: 600; }
+.contact input, .contact textarea { padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg); color: var(--fg); font: 400 14px var(--font-body); }
+.contact input:focus, .contact textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+.contact textarea { height: clamp(2.5em, 100dvh - 420px, 120px); resize: vertical; }
+.contact .botcheck { display: none; }
+.contact .send-row { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.contact .status { flex: 1; margin: 0; color: var(--muted); font-size: 13px; }
+.contact .send { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.contact .send:hover { color: var(--on-accent); filter: brightness(1.08); }
+.contact .small { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+.contact-close { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); color: var(--fg); font-size: 18px; line-height: 1; cursor: pointer; }
+.contact-close:hover { border-color: var(--accent); color: var(--accent-text); }
 
 /* Visualisations */
 .visual { display: grid; gap: 14px; min-width: 0; }
@@ -405,7 +427,7 @@ svg text { font-family: var(--font-body); }
         </div>
         <div>
           <p class="hero-lead">Every task of <a href="https://codergames.deutschetelekomitsolutions.sk/" target="_blank" rel="noopener">CoderGames</a>, the coding competition by Deutsche Telekom IT Solutions Slovakia: solved, visualised and explained.</p>
-          <p class="hero-stats"><span><b>37</b>tasks</span><span><b>37</b>visualisations</span><span><b>8</b>editions</span><span><b>5</b>official mistakes found</span></p>
+          <p class="hero-stats"><span><b>39</b>tasks</span><span><b>39</b>visualisations</span><span><b>8</b>editions</span><span><b>5</b>official mistakes found</span></p>
         </div>
       </header>
       <div class="home-grid">
@@ -413,12 +435,12 @@ svg text { font-family: var(--font-body); }
           <h2>Editions</h2>
           <ul class="edition-grid">
         <li><a class="edition-card" href="#2026">
-          <div class="edition-snaps" aria-hidden="true"><span class="snap" data-snap="2026-1"></span><span class="snap" data-snap="2026-2"></span><span class="snap" data-snap="2026-3"></span></div>
+          <div class="edition-snaps" aria-hidden="true"><span class="snap" data-snap="2026-1"></span><span class="snap" data-snap="2026-2"></span><span class="snap" data-snap="2026-3"></span><span class="snap" data-snap="2026-4"></span></div>
           <div class="edition-text">
             <small>16–20 November 2026</small>
             <b>CoderGames 2026</b>
             <span class="theme">Coder Grand Prix</span>
-            <span class="count">3 of 5 tasks so far</span>
+            <span class="count">5 tasks</span>
           </div>
         </a></li>
         <li><a class="edition-card" href="#2025">
@@ -513,17 +535,17 @@ svg text { font-family: var(--font-body); }
           <span class="dots" title="Difficulty 2 of 5" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
           <span class="row-sum">Count the ways from rookie to Formula 1 driver in a directed acyclic graph.</span>
         </a></li>
-        <li class="task-row pending" data-difficulty="0"><a href="#2026-4">
+        <li class="task-row" data-difficulty="1"><a href="#2026-4">
           <span class="row-ed">2026 · 4</span>
-          <b>Task 4 (coming)</b>
-          
-          <span class="row-sum">Published on 19 November 2026; only visible to signed-in participants so far.</span>
+          <b>The double-cross pit wall</b>
+          <span class="dots" title="Difficulty 1 of 5" aria-label="Difficulty 1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></span>
+          <span class="row-sum">Repair a broken pit-stop analyser and find the fastest valid stop of the race.</span>
         </a></li>
-        <li class="task-row pending" data-difficulty="0"><a href="#2026-5">
+        <li class="task-row" data-difficulty="5"><a href="#2026-5">
           <span class="row-ed">2026 · 5</span>
-          <b>Task 5 (coming)</b>
-          
-          <span class="row-sum">Published on 20 November 2026 at 18:00 CET.</span>
+          <b>The final undercut</b>
+          <span class="dots" title="Difficulty 5 of 5" aria-label="Difficulty 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+          <span class="row-sum">Out-plan a rival with fixed moves in 1,398 mancala-style stints, and follow the message through three layers.</span>
         </a></li>
         <li class="task-row" data-difficulty="1"><a href="#2025-1">
           <span class="row-ed">2025 · 1</span>
@@ -752,14 +774,14 @@ svg text { font-family: var(--font-body); }
   <section class="view wrap" id="v-2026" data-edition="2026" data-first="2026-1" aria-label="CoderGames 2026" hidden>
     <div class="edition-bar">
       <a class="back" href="#home">← All editions</a>
-      <span class="edition-name">CoderGames 2026 <span>Coder Grand Prix · 16–20 November 2026 · 3 of 5 tasks</span></span>
+      <span class="edition-name">CoderGames 2026 <span>Coder Grand Prix · 16–20 November 2026 · 5 tasks</span></span>
     </div>
     <nav class="task-tabs" aria-label="Tasks of CoderGames 2026">
       <a class="task-tab" href="#2026-1" data-task="2026-1"><span class="num">1</span>Claim a spot</a>
       <a class="task-tab" href="#2026-2" data-task="2026-2"><span class="num">2</span>The Braille signal</a>
       <a class="task-tab" href="#2026-3" data-task="2026-3"><span class="num">3</span>From rookie to Formula 1</a>
-      <a class="task-tab pending" href="#2026-4" data-task="2026-4"><span class="num">4</span>Task 4 (coming)</a>
-      <a class="task-tab pending" href="#2026-5" data-task="2026-5"><span class="num">5</span>Task 5 (coming)</a>
+      <a class="task-tab" href="#2026-4" data-task="2026-4"><span class="num">4</span>The double-cross pit wall</a>
+      <a class="task-tab" href="#2026-5" data-task="2026-5"><span class="num">5</span>The final undercut</a>
     </nav>
     <article class="task-page" id="task-2026-1" aria-labelledby="h-2026-1" hidden>
         <header class="hero hero-task">
@@ -1209,7 +1231,7 @@ console.log(ways[n]!.toString())</code></pre></div>
         </div>
         <nav class="pager" aria-label="More tasks">
           <a href="#2026-2">← The Braille signal</a>
-          <a href="#2026-4">Task 4 →</a>
+          <a href="#2026-4">The double-cross pit wall →</a>
         </nav>
         <footer class="task-foot">
           <ul class="chips" aria-label="Topics"><li>graphs</li><li>topological order</li><li>path counting</li></ul>
@@ -1222,30 +1244,133 @@ console.log(ways[n]!.toString())</code></pre></div>
           <div class="hero-copy">
             <div class="hero-heading">
               <p class="hero-kicker">CoderGames 2026 · Task 4</p>
-              <h2 class="hero-title" id="h-2026-4">Task 4</h2>
+              <h2 class="hero-title" id="h-2026-4">The double-cross pit wall</h2>
             </div>
-            <p class="hero-summary">Published on 19 November 2026; only visible to signed-in participants so far.</p>
+            <p class="hero-summary">Repair a broken pit-stop analyser and find the fastest valid stop of the race.</p>
             <p class="hero-meta">
-              
-              
+              <span>Difficulty <span class="dots" title="Difficulty 1 of 5" aria-label="Difficulty 1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></span></span>
+              <button class="challenge-btn" type="button" data-challenge aria-pressed="false">Solve it yourself</button>
             </p>
           </div>
-          <figure class="hero-snap empty" aria-hidden="true"></figure>
+          <figure class="hero-snap" aria-hidden="true"></figure>
         </header>
         <div class="sheet">
-          
-          
-          
-          <section class="prose"><p>The task text is only shown to signed-in participants, so it isn&#39;t here yet. It will be added with a solution once it can be read, at the latest when the organisers publish the correct answers after the round closes.</p>
+          <section class="task-statement prose" aria-labelledby="t-2026-4"><h3 id="t-2026-4">The task</h3><p>A night shift on a temporary circuit below rounded mountain peaks, with a white double cross on the pit board. The timing system logged 50,000 pit stops as CSV: stop, car, lap, pit-in and pit-out timestamps, the four wheel-service times, a penalty and a status (<code>OK</code>, <code>SENSOR_ERROR</code> or <code>UNSAFE_RELEASE</code>). Find the best valid stop:</p>
+<ul>
+<li>only <code>OK</code> rows count, and every wheel time must be a whole number from 0 to 5,000 ms;</li>
+<li>the raw time is pit-out minus pit-in, and a stop is impossible if the car left before its slowest wheel was done;</li>
+<li>the smallest raw time + penalty wins, then the smaller slowest wheel, then the smaller car number, then the smaller stop id.</li>
+</ul>
+<p>The output is five <code>KEY=value</code> lines: the country, the stop, the car, the lap and the adjusted time. The task comes with a short Python analyser that has &quot;several independent defects&quot;; you can fix it or write your own.</p>
 </section>
+          <section class="playground" aria-labelledby="pg-2026-4" data-slug="2026-4" data-input="play/2026-4.in.txt" data-expected="play/2026-4.out.txt" data-multi="0" hidden>
+          <div class="pg-head">
+            <h3 id="pg-2026-4">Your turn</h3>
+            <p>Write <code>solve(input)</code> in JavaScript and run it on the real input, right here in your browser. The answer is 5 lines.</p>
+          </div>
+          <div class="pg-input">
+            <p class="pg-label">Input <span>50,001 lines · showing the start</span> <a href="play/2026-4.in.txt" target="_blank" rel="noopener">open the whole file</a></p>
+            <pre class="code pg-input-text" data-src="play/2026-4.in.txt">Loading…</pre>
+            
+          </div>
+          <label class="pg-label" for="pg-code-2026-4">Your code <span>saved in this browser</span></label>
+          <textarea class="pg-code" id="pg-code-2026-4" spellcheck="false" autocomplete="off" autocapitalize="off" rows="14">// solve(input) gets the whole input file as one string.
+// Return the answer as a string (or print it with console.log).
+function solve(input) {
+  const lines = input.trim().split(&quot;\n&quot;);
+
+  return lines.length;
+}
+</textarea>
+          <div class="vis-row">
+            <button class="vis-btn primary" type="button" data-run>Run</button>
+            <button class="vis-btn" type="button" data-reset>Start over</button>
+            <span class="pg-status" aria-live="polite"></span>
+          </div>
+          <div class="pg-result" hidden></div>
+        </section>
+          <section class="visual" aria-labelledby="v-2026-4">
+          <div class="visual-head"><h3 id="v-2026-4">Every pit stop, and the rules that rank them</h3><p>The map bins all 50,000 stops by their slowest wheel and their raw time; a stop below the dashed line would have left before its last wheel was on, and there are none. Below it, the fastest stops: switch the rules off one by one to see what the broken analyser would rank.</p></div>
+          <div class="visual-body" data-visual="2026-4"><p class="vis-loading">Loading the visualisation…</p></div>
+          <noscript><p class="vis-note">The visualisation needs JavaScript.</p></noscript>
+          <script type="application/json" id="vd-2026-4">{"grid":{"x0":1000,"x1":5000,"y0":2200,"y1":6000,"nx":64,"ny":48},"ok":[0,0,0,0,0,0,0,0,3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,3,2,6,3,13,35,27,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,0,6,13,18,25,34,42,26,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,4,9,15,21,30,43,54,45,45,6,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,7,13,10,19,37,52,58,56,54,34,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,6,6,14,25,40,51,73,63,53,49,18,15,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,2,6,15,16,54,52,71,70,76,71,54,33,26,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,7,14,13,25,42,74,76,72,64,73,66,63,33,40,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,7,11,15,17,34,59,73,60,76,69,56,66,65,64,37,16,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,6,6,24,24,38,56,76,72,81,70,56,70,70,48,52,47,25,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,3,2,7,20,18,40,59,75,66,67,90,73,63,70,67,70,54,50,33,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,3,6,15,34,48,59,70,71,86,70,64,60,77,65,50,62,65,31,39,13,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,4,11,11,32,40,57,86,78,95,76,71,81,62,69,71,73,54,65,49,35,15,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,6,14,15,20,41,49,54,57,68,74,81,53,69,81,58,73,71,54,57,46,30,20,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,2,16,15,21,34,44,71,64,73,72,75,64,56,72,76,63,79,63,80,46,67,34,28,8,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,4,10,15,22,49,52,81,80,77,82,78,70,68,75,75,76,76,87,73,72,62,54,40,31,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,5,9,12,19,31,51,69,70,79,76,62,65,63,78,79,81,68,75,81,60,73,64,60,38,38,20,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,7,17,20,26,46,60,63,77,82,71,74,70,77,78,68,67,54,77,58,64,61,55,50,37,18,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,3,14,17,30,55,59,80,87,67,56,87,100,70,89,74,76,87,72,71,61,50,54,50,43,30,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,2,6,3,8,19,27,39,50,72,71,86,78,79,71,53,76,71,62,59,73,69,67,78,64,50,47,40,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,5,12,29,26,62,59,57,65,78,71,78,79,55,76,69,78,77,66,58,68,66,59,53,39,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,8,7,19,27,40,68,75,63,71,70,83,61,67,74,77,72,70,81,71,70,68,58,42,37,31,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,3,11,17,23,36,58,66,69,87,56,66,68,75,85,76,54,71,64,68,64,65,62,66,52,32,14,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,2,4,13,20,18,48,53,75,50,70,77,75,80,78,75,63,79,69,58,66,66,72,80,67,46,41,24,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,10,15,14,40,43,81,73,65,79,74,69,69,65,72,90,71,78,77,62,76,58,61,48,45,31,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,2,7,11,21,28,50,67,75,70,72,81,89,76,67,66,59,75,63,63,79,73,59,73,52,42,20,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,6,8,12,34,42,47,91,83,66,75,72,69,58,89,73,82,75,76,79,71,71,77,46,37,32,12,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,8,9,10,20,44,70,71,66,54,62,76,76,66,66,73,88,73,72,84,56,75,62,61,54,39,24,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,4,2,22,17,35,59,58,84,66,77,72,78,68,67,60,67,82,70,62,63,65,65,54,56,41,22,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,9,18,12,26,57,68,79,66,81,68,73,73,72,93,66,69,64,65,73,78,65,63,44,56,20,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,6,5,14,24,37,44,50,70,86,87,76,73,68,70,67,70,87,69,73,71,64,78,62,62,47,41,6,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,2,12,14,19,33,49,67,79,70,73,68,69,69,72,65,70,88,76,76,84,66,67,66,51,30,14,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,2,2,5,17,16,40,50,78,65,86,65,62,67,70,61,76,68,74,74,76,74,66,54,54,36,45,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,9,10,22,31,35,59,70,76,80,74,73,85,62,86,77,74,67,73,67,73,57,44,34,9,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,3,8,11,26,43,65,76,72,74,75,76,73,84,78,65,69,51,83,61,54,50,37,16,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,2,5,22,25,38,50,73,62,67,86,60,95,68,64,73,77,80,65,58,47,46,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,3,12,15,18,25,57,62,66,85,72,72,67,71,80,65,72,70,57,55,37,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,6,7,20,22,43,64,72,67,68,77,82,65,65,66,77,47,47,39,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,7,14,30,37,57,76,67,57,70,72,71,74,59,67,52,31,18,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,13,13,15,30,53,76,59,72,75,68,59,64,54,64,38,15,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,7,3,11,22,26,47,65,72,64,72,84,64,53,47,45,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1,4,11,16,28,29,55,67,86,65,60,57,40,29,21,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,9,9,14,24,43,47,67,52,69,52,50,39,11,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,2,7,12,18,37,45,67,70,56,46,32,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,3,5,9,24,22,41,53,59,47,36,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,5,6,11,8,23,23,48,42,37,11,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,7,6,16,26,37,38,22,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,2,2,3,6,9,9,14,1,0,0,0,0,0,0,0,0,0,0,0,0],"bad":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,2,2,3,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,3,5,3,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,3,1,2,2,2,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,2,3,2,2,10,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,5,4,10,8,10,2,7,2,3,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,1,2,4,5,7,8,4,1,5,8,5,5,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,1,3,3,10,5,9,6,9,5,4,8,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,4,7,5,12,6,9,8,6,8,3,6,3,4,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,4,2,4,8,3,7,9,5,6,5,6,5,5,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,4,5,6,6,5,4,7,8,2,8,7,6,6,9,3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,6,9,4,4,5,7,8,5,7,6,4,6,3,6,10,4,6,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,9,6,4,6,8,6,9,6,6,11,9,6,6,1,3,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,1,7,8,15,12,7,5,8,10,5,6,6,5,3,7,4,6,3,5,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,4,3,4,5,5,7,5,6,7,7,1,8,9,6,5,8,5,12,1,4,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,3,3,7,4,6,8,3,2,8,10,10,2,10,3,4,7,8,7,8,4,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,2,0,6,4,5,7,9,8,9,5,3,4,6,7,10,8,4,10,10,8,6,5,3,5,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,2,0,4,6,2,7,3,8,13,7,6,6,4,4,5,3,3,4,8,8,4,4,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,4,4,6,5,4,1,8,5,7,8,1,8,9,3,5,5,7,5,1,1,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3,1,5,11,6,10,8,6,4,8,3,8,0,7,7,3,5,4,5,4,11,3,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,3,4,3,4,6,7,5,8,6,2,11,3,7,5,4,7,8,6,6,6,5,5,4,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,5,3,7,5,6,7,11,5,5,6,6,10,10,5,4,9,9,3,5,2,4,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,1,5,3,5,5,7,8,9,7,6,5,5,6,15,5,8,6,2,3,7,5,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,3,3,6,5,10,7,4,6,4,8,10,8,5,6,4,6,8,6,5,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,3,3,6,8,6,6,7,12,6,7,10,5,6,7,6,6,3,8,5,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,2,5,8,4,7,6,6,5,4,11,12,10,6,6,8,4,3,8,2,4,6,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,3,4,8,7,8,7,5,9,8,2,7,3,10,10,7,5,3,7,8,10,4,5,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,2,5,9,9,7,12,7,10,4,3,5,4,3,5,9,5,6,5,6,5,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,4,4,3,9,4,10,4,6,2,6,8,6,8,9,4,6,8,4,6,8,4,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,3,3,5,9,6,2,3,7,2,2,5,7,3,1,6,6,1,4,5,3,3,7,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,6,3,10,5,6,9,5,8,6,4,7,6,4,5,9,9,5,5,2,4,3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,2,4,7,6,7,14,6,7,4,8,9,8,6,11,7,3,4,7,4,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,5,11,5,4,10,4,5,7,3,13,4,5,5,4,4,1,6,7,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,4,6,8,5,6,4,7,7,5,3,8,3,6,5,3,12,6,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,4,9,5,5,4,4,5,2,5,7,6,9,3,5,10,4,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,2,3,2,4,7,1,6,6,8,12,3,6,6,8,1,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,6,4,7,4,10,4,7,4,6,8,9,4,4,3,2,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,1,3,5,6,2,7,4,11,5,7,7,5,4,4,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,4,8,8,5,7,7,6,2,8,7,0,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,2,1,2,3,5,2,5,1,3,7,1,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,5,9,7,8,8,3,6,8,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,3,2,2,3,7,6,5,6,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,0,2,1,8,8,3,7,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,4,2,3,2,5,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,3,4,7,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,1,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,3,0,0,0,0,0,0,0,0,0,0,0,0,0],"counts":{"rows":50000,"sensor":2048,"unsafe":1957,"range":86,"early":0,"penalised":7191},"top":[[205,9,56,2369,0,1752,1136,0,true],[718,44,39,2352,2000,1712,1503,0,true],[766,86,6,2286,0,1371,1144,0,true],[1177,82,9,2379,0,1638,1263,0,true],[1208,89,59,2334,0,1727,1575,1,true],[1285,97,53,2370,0,1687,1074,0,true],[1376,95,28,2339,0,1688,1105,0,true],[1606,70,22,2311,0,1728,1080,2,true],[1792,67,63,2342,0,1293,1108,0,true],[2309,40,6,2373,0,1707,1322,0,true],[2425,9,37,2400,0,1788,1224,0,true],[2700,9,28,2360,0,1755,1333,0,true],[2794,59,56,2382,0,1659,1200,1,true],[2850,68,27,2300,0,1718,1070,0,true],[3154,10,12,2390,0,1629,1150,0,true],[3462,45,26,2360,0,1772,1166,0,true],[3577,34,34,2314,2000,1633,1040,0,true],[3869,94,45,2399,0,1501,1079,0,true],[4260,64,70,2263,500,1668,1322,0,true],[4332,75,55,2372,2000,1607,1326,0,true],[5106,49,38,2351,1000,1702,1255,0,true],[5205,62,60,2382,0,1521,1091,0,true],[5280,18,33,2299,0,1655,1062,0,true],[5351,99,11,2395,0,1634,1120,0,true],[5402,49,63,2392,0,1455,1129,0,true],[5567,58,53,2356,2000,1580,1209,0,true],[6090,22,17,2398,0,1534,1026,0,true],[6147,43,53,2305,0,1473,1076,0,true],[6575,59,62,2354,0,1688,1291,0,true],[6753,17,18,2362,0,1621,1112,0,true],[6904,61,15,2310,0,1652,1231,0,true],[7178,34,20,2283,500,1633,1314,0,true],[7232,56,58,2385,1000,1476,1166,0,true],[7314,18,36,2318,0,1597,1255,0,true],[7396,91,14,2288,0,1611,1374,0,true],[7479,82,31,2360,500,1717,1218,0,true],[7557,88,17,2296,0,1697,1116,0,true],[7613,71,16,2319,0,1702,1221,0,true],[7625,35,33,2330,0,1725,1079,0,true],[8179,95,7,2369,0,1673,1042,0,true],[8404,11,22,2364,0,1639,1116,0,true],[9105,35,70,2380,0,1594,1115,0,true],[10602,52,58,2317,0,1302,1112,0,true],[10756,55,33,2371,2000,1571,1243,0,true],[11013,71,46,2394,0,1450,1078,0,true],[11260,49,54,2364,0,1737,1520,0,true],[11535,42,63,2288,0,1381,1167,0,true],[11593,51,47,2298,0,1493,1217,0,true],[11900,95,38,2384,0,1603,1364,0,true],[12049,34,52,2368,0,1687,1133,0,true],[12411,60,5,2309,0,1687,1094,0,true],[13341,34,66,2331,0,1748,1100,0,true],[13489,75,60,2377,0,1429,1204,0,true],[13577,73,44,2298,0,1659,1116,0,true],[13669,23,37,2394,0,1636,1069,0,true],[13924,86,40,2278,0,1556,1042,0,true],[14582,78,46,2345,0,1704,1138,0,true],[14620,97,22,2389,0,1498,1166,0,true],[15152,99,64,2391,0,1661,1416,0,true],[15530,65,28,2380,0,1507,1119,0,true],[16252,60,59,2311,0,1625,1080,2,true],[16314,25,41,2351,0,1720,1235,0,true],[16971,17,66,2347,0,1643,1106,0,true],[17006,3,68,2382,0,1436,1122,0,true],[17747,42,44,2352,0,1657,1159,0,true],[17966,67,1,2363,0,1765,1172,0,true],[18392,31,36,2363,0,1706,1109,0,true],[18551,25,50,2310,0,1674,1343,0,true],[18855,23,55,2399,0,1746,1169,0,true],[19057,21,28,2381,2000,1704,1349,0,true],[19218,77,29,2394,0,1574,1231,0,true],[19240,6,39,2339,0,1225,1153,0,true],[19675,73,53,2369,2000,1602,1175,0,true],[19739,98,24,2353,0,1651,1199,0,true],[19783,13,12,2351,0,1725,1176,0,true],[19957,37,38,2382,0,1762,1178,0,true],[20519,15,57,2348,0,1743,1100,0,true],[20850,12,16,2374,0,1786,1104,0,true],[21151,78,41,2289,0,1641,1429,0,true],[21501,37,67,2316,0,1712,1539,0,true],[21579,11,43,2386,0,1718,1447,0,true],[21593,56,7,2342,0,1648,1415,0,true],[21730,37,44,2376,0,1624,1387,0,true],[21780,26,50,2284,0,1712,1263,0,true],[21925,85,14,2347,0,1695,1265,0,true],[22000,29,55,2353,0,1614,1226,0,true],[22588,51,47,2340,0,1421,1199,0,true],[22964,90,11,2313,0,1713,1300,0,true],[23095,29,60,2345,500,1593,1239,0,true],[23184,49,45,2326,0,1641,1007,0,true],[23339,77,24,2353,0,1611,1136,0,true],[23963,95,8,2372,0,1200,1014,1,true],[24161,21,39,2304,500,1509,1229,0,true],[24493,94,28,2349,500,1679,1141,0,true],[24656,58,41,2389,0,1677,1119,0,true],[26133,91,49,2336,0,1371,1107,0,true],[26205,64,61,2364,0,1570,1064,0,true],[26336,2,62,2374,0,1672,1409,0,true],[26609,57,31,2345,0,1646,1247,0,true],[26704,65,7,2370,0,1608,1093,0,true],[26750,4,10,2322,0,1745,1258,0,true],[26754,58,18,2343,0,1639,1047,0,true],[27047,24,27,2378,0,1461,1207,0,true],[27049,49,46,2343,0,1708,1140,0,true],[27444,82,23,2319,0,1536,1089,0,true],[28743,21,43,2396,1000,1655,1386,0,true],[29014,80,11,2335,0,1713,1066,1,true],[29977,59,39,2273,0,1557,1052,0,true],[30128,94,43,2360,0,1726,1153,0,true],[30391,63,26,2307,0,1632,1146,0,true],[30505,17,49,2384,0,1550,1169,0,true],[30752,40,13,2358,0,1661,1056,0,true],[31019,90,60,2362,0,1565,1065,0,true],[31131,91,57,2310,0,1695,1113,0,true],[32013,94,40,2378,500,1729,1189,0,true],[32123,49,70,2378,0,1429,1117,0,true],[32264,72,10,2385,0,1554,1280,0,true],[32413,73,41,2336,500,1715,1049,0,true],[32434,77,54,2341,0,1598,1042,0,true],[32589,27,70,2372,0,1717,1115,0,true],[32841,52,47,2349,0,1653,1095,0,true],[32986,82,1,2353,0,1712,1179,0,true],[33522,99,1,2337,0,1574,1234,0,true],[33656,32,30,2391,0,1795,1215,0,true],[33677,12,66,2386,0,1569,1372,0,true],[34098,41,57,2343,0,1663,1312,0,true],[35152,10,8,2359,0,1586,1128,0,true],[35273,70,12,2348,0,1703,1418,0,true],[35657,51,49,2324,0,1628,1071,0,true],[35840,1,52,2293,0,1693,1163,0,true],[36649,2,13,2355,0,1644,1521,0,true],[36678,21,69,2353,0,1683,1123,0,true],[37111,20,68,2330,1000,1679,1009,0,true],[37600,78,10,2319,0,1609,1412,0,true],[37617,55,33,2356,0,1648,1136,0,true],[37690,80,40,2338,0,1723,1201,0,true],[37749,8,53,2400,0,1606,1113,1,true],[37989,25,28,2389,0,1609,1311,0,true],[38234,34,54,2315,0,1475,1109,0,true],[38573,58,40,2343,0,1687,1060,0,true],[39169,20,36,2392,0,1725,1206,0,true],[39368,30,66,2384,0,1755,1422,0,true],[39586,76,42,2370,500,1452,1230,0,true],[40368,43,58,2382,0,1517,1180,0,true],[40394,7,45,2358,1000,1455,1268,0,true],[40605,6,6,2387,0,1619,1327,0,true],[40740,26,19,2296,0,1578,1421,0,true],[40991,22,27,2302,0,1678,1316,0,true],[41107,56,8,2320,0,1761,1207,0,true],[41192,38,42,2311,0,1466,1279,0,true],[41269,25,20,2313,1000,1617,1322,0,true],[41385,87,16,2311,0,1616,1310,0,true],[41836,68,64,2319,0,1658,1094,0,true],[42243,67,24,2304,0,1651,1453,0,true],[42418,84,54,2383,0,1692,1185,0,true],[42562,68,47,2361,0,1578,1233,1,true],[42862,52,4,2379,0,1454,1087,0,true],[43300,42,18,2301,0,1659,1034,0,true],[43592,18,56,2312,0,1498,1149,0,true],[43764,34,44,2400,0,1524,1129,0,true],[43930,89,58,2382,0,1728,1265,0,true],[43937,72,20,2373,0,1801,1251,0,true],[43963,42,41,2383,0,1794,1205,1,true],[44092,94,8,2291,0,1686,1280,0,true],[44343,95,47,2344,0,1351,1101,0,true],[44427,51,4,2364,2000,1687,1477,0,true],[44479,72,55,2387,0,1508,1074,0,true],[44643,26,34,2331,0,1643,1066,0,true],[45439,11,51,2325,0,1569,1115,0,true],[45606,91,69,2355,2000,1674,1091,0,true],[45658,66,22,2265,0,1623,1114,0,true],[46121,6,25,2350,0,1696,1264,0,true],[46154,94,16,2395,0,1671,1093,0,true],[46542,84,17,2360,0,1696,1269,1,true],[46610,26,30,2352,0,1671,1155,0,true],[46789,33,19,2282,0,1638,1032,0,true],[47625,18,39,2398,0,1592,1193,0,true],[47813,48,19,2398,500,1641,1148,0,true],[48076,77,7,2393,0,1677,1073,0,true],[48290,17,68,2400,0,1708,1081,0,true],[48528,54,10,2309,0,1730,1420,0,true],[49337,9,38,2370,0,1769,1147,0,true],[49923,10,47,2313,0,1510,1058,0,true],[49935,63,68,2259,0,1530,1264,0,true],[49971,74,38,2376,0,1701,1031,0,true]]}</script>
+        </section>
+          <section class="details" aria-labelledby="sol-2026-4">
+          <div class="sec-head"><h3 id="sol-2026-4">Solution</h3><p>Folded until you open it, so you can think first.</p></div>
+          <div class="detail-bar" role="group" aria-label="Solution">
+            <button class="detail-btn" type="button" aria-expanded="false" aria-controls="d-2026-4-0">The idea</button>
+            <button class="detail-btn" type="button" aria-expanded="false" aria-controls="d-2026-4-1">The country</button>
+            <button class="detail-btn" type="button" aria-expanded="false" aria-controls="d-2026-4-2">Answer</button>
+            <button class="detail-btn" type="button" aria-expanded="false" aria-controls="d-2026-4-3">Code</button>
+          </div>
+          <div class="detail-panel prose" id="d-2026-4-0" hidden><p>One pass over the rows, keeping the best candidate so far. Everything is in the details, and that is exactly where the supplied program slips:</p>
+<ul>
+<li>it never converts the CSV fields to numbers, so the wheel range check compares strings and the subtraction fails outright;</li>
+<li>it checks the release against the <strong>fastest</strong> wheel instead of the slowest;</li>
+<li>it adds the penalty only when the penalty is <strong>zero</strong>;</li>
+<li>its ranking skips the slowest-wheel tie-break and compares car and stop ids as text;</li>
+<li>it prints a tuple instead of the five required lines (no lap, no country).</li>
+</ul>
+<p>The solution finds the columns by their header names, filters, and ranks candidates with one chain of <code>a − b || …</code> comparisons, one per rule.</p>
+<p>In this input the rules barely touch the winner. 4,005 rows are not <code>OK</code>, and 86 of the <code>OK</code> ones have a wheel time of −1 or 7,000 ms, but no in-range stop leaves early, and the fastest stop in the whole file is a clean one without a penalty. Further down the list the rules do matter: if the penalty were ignored, stop 4260 (2,263 ms raw, plus 500 ms) would be second.</p>
+</div>
+          <div class="detail-panel prose" id="d-2026-4-1" hidden><p>A double cross on three hills is the Slovak coat of arms, and the rounded peaks are the <strong>Tatras</strong>: <strong>Slovakia</strong>, the organisers&#39; home.</p>
+</div>
+          <div class="detail-panel prose" id="d-2026-4-2" hidden><p class="answer-line">Stop 49935: car 63, lap 68, 2,259 ms<span>Country: Slovakia</span></p><pre class="code"><code>COUNTRY=SLOVAKIA
+BEST_STOP=49935
+CAR=63
+LAP=68
+ADJUSTED_TIME_MS=2259
+</code></pre>
+</div>
+          <div class="detail-panel prose" id="d-2026-4-3" hidden><p class="vis-note"><code>solution.ts</code> · 38 lines of TypeScript. It reads the input file and prints the answer.</p>
+          <pre class="code code-full"><code><span class="tk-com">// CoderGames 2026, task 4: the double-cross pit wall. Find the best valid pit stop in a CSV of</span>
+<span class="tk-com">// 50,000 stops. A stop counts when its status is OK, all four wheel times are integers in</span>
+<span class="tk-com">// 0..5000, and the car wasn't released before its slowest wheel was done (raw time &gt;= slowest</span>
+<span class="tk-com">// wheel). Rank by raw time + penalty, then slowest wheel, then car, then stop id. One pass.</span>
+<span class="tk-com">// The supplied Python program got five of these wrong: it compared strings, used the fastest</span>
+<span class="tk-com">// wheel instead of the slowest, added the penalty only when it was zero, and broke ties on the</span>
+<span class="tk-com">// car id without the slowest-wheel rule first.</span>
+<span class="tk-kw">import</span> { readFileSync } <span class="tk-kw">from</span> <span class="tk-str">'node:fs'</span>
+
+<span class="tk-kw">const</span> lines = readFileSync(process.argv[<span class="tk-num">2</span>] ?? <span class="tk-str">'input.txt'</span>, <span class="tk-str">'utf8'</span>).trim().split(<span class="tk-re">/\r?\n/</span>)
+<span class="tk-kw">const</span> header = lines[<span class="tk-num">0</span>]!.split(<span class="tk-str">','</span>).map((h) =&gt; h.trim().toLowerCase())
+<span class="tk-kw">const</span> col = (name: string) =&gt; header.indexOf(name)
+<span class="tk-kw">const</span> [ID, CAR, LAP, IN, OUT, PEN, STATUS] = [<span class="tk-str">'stop_id'</span>, <span class="tk-str">'car_id'</span>, <span class="tk-str">'lap'</span>, <span class="tk-str">'pit_in_ms'</span>, <span class="tk-str">'pit_out_ms'</span>, <span class="tk-str">'penalty_ms'</span>, <span class="tk-str">'status'</span>].map(col) <span class="tk-kw">as</span> number[]
+<span class="tk-kw">const</span> WHEELS = [<span class="tk-str">'front_left_ms'</span>, <span class="tk-str">'front_right_ms'</span>, <span class="tk-str">'rear_left_ms'</span>, <span class="tk-str">'rear_right_ms'</span>].map(col)
+
+<span class="tk-kw">type</span> Stop = { id: number; car: number; lap: number; adjusted: number; slowest: number }
+<span class="tk-com">// Compares two candidates by the rules: adjusted time, slowest wheel, car, stop.</span>
+<span class="tk-kw">const</span> better = (a: Stop, b: Stop) =&gt;
+  a.adjusted - b.adjusted || a.slowest - b.slowest || a.car - b.car || a.id - b.id
+
+<span class="tk-kw">let</span> best: Stop | <span class="tk-kw">null</span> = <span class="tk-kw">null</span>
+<span class="tk-kw">for</span> (<span class="tk-kw">let</span> i = <span class="tk-num">1</span>; i &lt; lines.length; i++) {
+  <span class="tk-kw">const</span> f = lines[i]!.split(<span class="tk-str">','</span>).map((x) =&gt; x.trim())
+  <span class="tk-kw">if</span> (f[STATUS!] !== <span class="tk-str">'OK'</span>) <span class="tk-kw">continue</span>
+  <span class="tk-kw">const</span> wheels = WHEELS.map((w) =&gt; Number(f[w]))
+  <span class="tk-kw">if</span> (!wheels.every((w) =&gt; Number.isInteger(w) &amp;&amp; w &gt;= <span class="tk-num">0</span> &amp;&amp; w &lt;= <span class="tk-num">5000</span>)) <span class="tk-kw">continue</span>
+  <span class="tk-kw">const</span> slowest = Math.max(...wheels)
+  <span class="tk-kw">const</span> raw = Number(f[OUT!]) - Number(f[IN!])
+  <span class="tk-kw">if</span> (raw &lt; slowest) <span class="tk-kw">continue</span>
+  <span class="tk-kw">const</span> stop = { id: Number(f[ID!]), car: Number(f[CAR!]), lap: Number(f[LAP!]), adjusted: raw + Number(f[PEN!]), slowest }
+  <span class="tk-kw">if</span> (!best || better(stop, best) &lt; <span class="tk-num">0</span>) best = stop
+}
+
+console.log(<span class="tk-str">'COUNTRY=SLOVAKIA'</span>)
+console.log(<span class="tk-str">`BEST_STOP=${best!.id}`</span>)
+console.log(<span class="tk-str">`CAR=${best!.car}`</span>)
+console.log(<span class="tk-str">`LAP=${best!.lap}`</span>)
+console.log(<span class="tk-str">`ADJUSTED_TIME_MS=${best!.adjusted}`</span>)</code></pre></div>
+        </section>
         </div>
         <nav class="pager" aria-label="More tasks">
           <a href="#2026-3">← From rookie to Formula 1</a>
-          <a href="#2026-5">Task 5 →</a>
+          <a href="#2026-5">The final undercut →</a>
         </nav>
         <footer class="task-foot">
-          
-          <p class="task-links"><a href="https://github.com/mazsola739/rika-codergames/tree/main/tasks/2026/04-task-4" target="_blank" rel="noopener">Task folder on GitHub</a></p>
+          <ul class="chips" aria-label="Topics"><li>parsing</li><li>validation</li><li>tie-breaks</li><li>debugging</li></ul>
+          <p class="task-links"><a href="https://github.com/mazsola739/rika-codergames/tree/main/tasks/2026/04-pit-wall" target="_blank" rel="noopener">Task folder on GitHub</a></p>
         </footer>
       </article>
     <article class="task-page" id="task-2026-5" aria-labelledby="h-2026-5" hidden>
@@ -1254,30 +1379,324 @@ console.log(ways[n]!.toString())</code></pre></div>
           <div class="hero-copy">
             <div class="hero-heading">
               <p class="hero-kicker">CoderGames 2026 · Task 5</p>
-              <h2 class="hero-title" id="h-2026-5">Task 5</h2>
+              <h2 class="hero-title" id="h-2026-5">The final undercut</h2>
             </div>
-            <p class="hero-summary">Published on 20 November 2026 at 18:00 CET.</p>
+            <p class="hero-summary">Out-plan a rival with fixed moves in 1,398 mancala-style stints, and follow the message through three layers.</p>
             <p class="hero-meta">
-              
-              
+              <span>Difficulty <span class="dots" title="Difficulty 5 of 5" aria-label="Difficulty 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+              <button class="challenge-btn" type="button" data-challenge aria-pressed="false">Solve it yourself</button>
             </p>
           </div>
-          <figure class="hero-snap empty" aria-hidden="true"></figure>
+          <figure class="hero-snap" aria-hidden="true"></figure>
         </header>
         <div class="sheet">
-          
-          
-          
-          <section class="prose"><p>The last task of the week hadn&#39;t been published yet when this repository was set up. It will be added with a solution once it&#39;s out.</p>
+          <section class="task-statement prose" aria-labelledby="t-2026-5"><h3 id="t-2026-5">The task</h3><p>The cars are in parc fermé, so the strategy engineers pass the evening with a simulator game, the &quot;Energy Relay&quot;. It is Kalah (mancala) in racing clothes: each team has six sectors and a battery, with 48 energy units in play. A <strong>deploy</strong> empties one of your sectors and drops its units one by one around your loop (your sectors, your battery, the rival&#39;s sectors; never the rival&#39;s battery). Ending in your own battery is a <strong>slipstream</strong> (you go again). Ending in an empty sector of yours, opposite a non-empty one, is an <strong>overtake</strong> (both go into your battery). When one side&#39;s sectors are all empty, the <strong>chequered flag</strong> falls and everyone banks what is left.</p>
+<p>The twist: the rival&#39;s moves are known in advance. Each input line is a stint, a starting position plus the rival&#39;s list of commands. The rival plays them in order, skipping any that point at an empty sector, and we answer after each one. Find the play that ends with the <strong>biggest lead</strong>, and among those the one with the <strong>fewest deploys</strong>. Each stint then gives a number, ((lead + 48) × 5 + 11 × deploys) mod 128, which is read as an ASCII character. The example&#39;s eleven stints spell <code>Coder Games</code>. The input has 1,398 stints, and a rhyming riddle asks for the country.</p>
 </section>
+          <section class="playground" aria-labelledby="pg-2026-5" data-slug="2026-5" data-input="play/2026-5.in.txt" data-expected="play/2026-5.out.txt" data-multi="0" hidden>
+          <div class="pg-head">
+            <h3 id="pg-2026-5">Your turn</h3>
+            <p>Write <code>solve(input)</code> in JavaScript and run it on the real input, right here in your browser. The answer is a single line, without the country.</p>
+          </div>
+          <div class="pg-input">
+            <p class="pg-label">Input <span>1,398 lines · showing the start</span> <a href="play/2026-5.in.txt" target="_blank" rel="noopener">open the whole file</a></p>
+            <pre class="code pg-input-text" data-src="play/2026-5.in.txt">Loading…</pre>
+            
+          </div>
+          <label class="pg-label" for="pg-code-2026-5">Your code <span>saved in this browser</span></label>
+          <textarea class="pg-code" id="pg-code-2026-5" spellcheck="false" autocomplete="off" autocapitalize="off" rows="14">// solve(input) gets the whole input file as one string.
+// Return the answer as a string (or print it with console.log).
+function solve(input) {
+  const lines = input.trim().split(&quot;\n&quot;);
+
+  return lines.length;
+}
+</textarea>
+          <div class="vis-row">
+            <button class="vis-btn primary" type="button" data-run>Run</button>
+            <button class="vis-btn" type="button" data-reset>Start over</button>
+            <span class="pg-status" aria-live="polite"></span>
+          </div>
+          <div class="pg-result" hidden></div>
+        </section>
+          <section class="visual" aria-labelledby="v-2026-5">
+          <div class="visual-head"><h3 id="v-2026-5">Replaying the best line of a stint</h3><p>The rival's six sectors along the top, ours along the bottom, a battery at each end. Pick a stint, by its letter in the message, and step through the best way to play it: the rival's commands, our deploys, slipstreams and overtakes, until the lead that gives the letter.</p></div>
+          <div class="visual-body" data-visual="2026-5"><p class="vis-loading">Loading the visualisation…</p></div>
+          <noscript><p class="vis-note">The visualisation needs JavaScript.</p></noscript>
+          <script type="application/json" id="vd-2026-5">{"example":[{"start":[5,3,2,3,3,2,9,2,2,1,1,2,4,9],"moves":[[0,4],[1,4],[1,5],[0,5],[1,0],[0,-2],[0,3],[1,1],[0,4],[1,3],[1,5],[1,4],[1,5],[1,2],[0,2],[1,5],[1,0]],"lead":18,"deploys":11,"code":67},{"start":[1,1,3,4,3,4,17,2,3,3,2,2,0,3],"moves":[[0,4],[1,3],[0,1],[1,0],[0,3],[1,4],[0,-3],[0,0],[1,0],[0,4],[1,5],[1,2],[1,5],[1,1],[1,5],[1,4],[1,5],[1,2]],"lead":-1,"deploys":12,"code":111},{"start":[1,2,2,3,2,0,0,2,2,2,1,0,2,29],"moves":[[0,1],[1,3],[0,3],[1,4],[0,0],[1,0],[0,5],[0,4],[1,1],[0,5]],"lead":40,"deploys":4,"code":100},{"start":[2,2,3,2,1,2,13,2,6,0,1,5,4,5],"moves":[[0,4],[1,4],[0,0],[1,0],[0,2],[1,3],[0,3],[1,5],[0,1],[1,1],[0,3],[1,5],[1,0]],"lead":8,"deploys":7,"code":101},{"start":[2,3,0,1,2,3,16,1,1,3,5,4,5,2],"moves":[[0,1],[1,5],[0,5],[1,1],[0,2],[1,2],[1,5],[1,3],[0,4],[1,5],[1,4],[0,0],[1,1],[0,1],[1,5],[1,0]],"lead":4,"deploys":10,"code":114},{"start":[4,4,1,3,3,0,21,0,4,0,0,1,1,6],"moves":[[0,1],[1,5],[1,1],[0,2],[1,2],[0,-1],[0,-2],[0,3],[1,4],[1,5],[1,3],[0,5],[1,5],[1,0]],"lead":-8,"deploys":8,"code":32},{"start":[3,6,0,2,4,5,14,0,2,0,2,1,2,7],"moves":[[0,1],[1,4],[0,2],[1,5],[0,5],[1,3],[1,2],[0,0],[1,0],[0,4],[1,5],[1,4],[1,5],[1,1],[1,5],[1,3],[1,5],[1,4],[1,5],[1,2],[0,-4]],"lead":10,"deploys":15,"code":71},{"start":[2,0,2,1,2,1,13,1,1,1,2,3,1,18],"moves":[[0,3],[1,5],[1,3],[0,5],[0,4],[1,2],[0,-3],[0,-1],[0,5]],"lead":16,"deploys":3,"code":97},{"start":[2,2,4,3,4,1,12,1,0,0,1,2,1,15],"moves":[[0,4],[1,0],[0,5],[1,3],[0,1],[1,1],[0,-3],[0,-6],[0,0],[1,5],[1,2]],"lead":14,"deploys":5,"code":109},{"start":[2,1,2,1,1,0,18,2,1,4,0,3,0,13],"moves":[[0,0],[1,2],[1,0],[0,4],[1,3],[0,1],[1,5],[1,4],[0,0],[1,1],[0,1],[1,2],[0,-3]],"lead":8,"deploys":7,"code":101},{"start":[3,2,3,2,2,4,20,2,3,0,0,2,4,1],"moves":[[0,1],[1,0],[0,-4],[0,5],[1,5],[0,0],[1,2],[0,1],[1,4],[1,5],[1,1],[1,3],[0,2],[1,5],[1,4],[1,5],[1,0]],"lead":2,"deploys":11,"code":115}],"input":[{"start":[1,1,2,2,3,1,28,0,2,2,4,1,1,0],"moves":[[0,0],[1,1],[0,5],[0,2],[1,3],[0,4],[1,1],[0,-3],[0,5],[0,0],[1,2],[1,5],[0,0],[1,4],[0,0],[1,5],[1,3],[0,3]],"lead":-19,"deploys":8,"code":105},{"start":[1,2,1,3,0,0,31,2,1,3,3,1,0,0],"moves":[[0,1],[1,1],[0,2],[1,3],[1,4],[1,2],[1,4],[0,0],[1,0],[0,-3],[0,-4],[0,-4],[0,4],[1,3],[0,-1],[0,-4],[0,5]],"lead":-16,"deploys":7,"code":109},{"start":[2,3,0,1,1,2,18,2,0,1,1,4,1,12],"moves":[[0,5],[1,0],[0,4],[1,5],[1,4],[0,0],[1,2],[0,2],[1,5],[1,3],[1,5],[1,1],[0,-5],[0,-5],[0,-4],[0,-1],[0,-1],[0,-5]],"lead":8,"deploys":8,"code":112},{"start":[3,3,0,2,0,3,11,4,3,1,1,4,1,12],"moves":[[0,0],[1,0],[0,2],[1,5],[1,3],[0,1],[1,5],[1,4],[0,2],[1,2],[0,3],[1,5],[1,1],[1,5],[1,3],[1,5],[1,4],[1,0],[0,0],[1,5],[1,2],[0,-5],[0,-3],[0,-2],[0,-3]],"lead":18,"deploys":15,"code":111},{"start":[4,0,2,3,3,0,10,0,1,0,0,2,2,21],"moves":[[0,0],[1,1],[0,1],[1,5],[0,2],[0,5],[0,4],[1,4],[1,5],[1,0],[0,-2],[0,-2],[0,-2],[0,5],[0,-2]],"lead":15,"deploys":5,"code":114},{"start":[2,1,1,3,1,0,6,1,2,4,5,3,3,16],"moves":[[0,0],[1,4],[0,2],[1,2],[1,5],[0,1],[1,1],[0,-6],[0,4],[1,3],[0,5],[0,0],[1,2],[0,1],[1,5],[1,4],[1,5],[1,0],[0,-4],[0,-4]],"lead":30,"deploys":10,"code":116},{"start":[1,1,2,0,1,5,15,2,1,2,1,3,2,12],"moves":[[0,5],[1,0],[0,2],[1,2],[1,3],[0,1],[1,1],[0,3],[1,3],[0,0],[1,5],[0,0],[1,4],[0,3],[1,2],[0,4],[1,1],[0,0],[1,5],[1,2],[0,-1]],"lead":11,"deploys":11,"code":32},{"start":[2,2,2,0,3,3,14,1,1,0,1,0,2,17],"moves":[[0,5],[1,0],[0,0],[1,1],[0,-2],[0,-1],[0,2],[1,2],[0,-2],[0,-3],[0,-1],[0,4],[1,1],[0,5]],"lead":14,"deploys":4,"code":98},{"start":[3,1,1,1,2,3,9,1,2,1,0,3,0,21],"moves":[[0,1],[1,1],[0,0],[1,0],[0,5],[1,0],[0,3],[1,1],[0,4],[1,4],[0,1],[1,5],[1,2],[0,2],[1,4],[0,-1],[0,3],[1,3],[0,4],[1,5],[1,4]],"lead":24,"deploys":11,"code":97},{"start":[3,2,3,2,2,2,8,4,3,3,3,1,1,11],"moves":[[0,5],[1,3],[1,1],[0,1],[1,5],[0,2],[0,5],[0,0],[1,4],[0,4],[1,2],[1,1],[0,2],[1,5],[0,3],[1,0],[1,5],[1,4],[1,3],[1,5],[0,1],[1,2],[0,4],[1,4]],"lead":21,"deploys":14,"code":115},{"start":[2,1,2,2,0,2,8,1,1,2,2,4,1,20],"moves":[[0,1],[1,5],[1,4],[0,3],[1,5],[1,3],[0,5],[1,1],[0,-3],[0,-4],[0,-3],[0,1],[1,0],[0,4],[1,2],[1,4],[1,5],[0,-2],[0,0],[1,3]],"lead":27,"deploys":10,"code":101},{"start":[1,1,1,1,2,7,12,1,0,1,2,1,2,16],"moves":[[0,3],[1,0],[0,-5],[0,0],[1,2],[0,2],[1,5],[0,3],[1,4],[0,5],[1,2],[0,1],[1,1],[0,-4],[0,2],[1,4],[0,3],[1,0]],"lead":22,"deploys":8,"code":54},{"start":[3,3,1,4,2,3,7,0,2,1,3,5,3,11],"moves":[[0,5],[1,5],[0,3],[1,0],[0,5],[0,1],[1,2],[0,2],[1,1],[0,-1],[0,3],[1,2],[0,-3],[0,-3],[0,5],[1,0]],"lead":26,"deploys":6,"code":52},{"start":[4,4,1,1,1,2,15,5,1,1,1,1,5,6],"moves":[[0,5],[1,0],[1,4],[1,2],[0,2],[1,3],[1,1],[0,4],[1,5],[0,2],[1,4],[0,4],[1,3],[0,-2],[0,-3],[0,-5],[0,-1],[0,3],[1,0]],"lead":11,"deploys":9,"code":10},{"start":[3,1,0,1,2,2,11,5,2,3,2,1,2,13],"moves":[[0,1],[1,1],[0,5],[1,5],[0,4],[0,3],[1,0],[1,5],[1,3],[0,5],[0,-1],[0,-3],[0,-1],[0,4],[1,1],[0,5]],"lead":12,"deploys":6,"code":110},{"start":[3,2,1,0,4,1,9,0,3,3,1,3,3,15],"moves":[[0,4],[1,2],[0,1],[1,5],[0,2],[1,0],[0,3],[1,4],[0,1],[1,1],[1,5],[0,4],[0,3],[1,4],[0,4],[1,3],[1,5],[1,2],[0,-4],[0,-4]],"lead":19,"deploys":10,"code":61},{"start":[4,1,2,3,3,7,16,2,1,2,1,2,0,4],"moves":[[0,3],[0,0],[1,0],[0,2],[1,3],[0,4],[1,2],[1,5],[1,4],[0,3],[1,1],[0,0],[1,5],[1,3],[1,0],[0,1],[1,5],[1,2],[0,-1],[0,-3],[0,-5]],"lead":0,"deploys":11,"code":105},{"start":[0,0,2,1,1,3,5,2,2,3,5,2,2,20],"moves":[[0,4],[1,1],[0,2],[1,4],[1,2],[1,3],[0,0],[1,0],[0,5],[1,4],[1,5],[0,1],[1,1],[0,-6],[0,-6],[0,-6],[0,-3],[0,0],[1,0]],"lead":31,"deploys":9,"code":110},{"start":[2,2,1,2,2,3,6,0,2,4,1,2,3,18],"moves":[[0,4],[0,5],[1,0],[0,3],[1,4],[1,3],[0,-2],[0,4],[1,1],[0,0],[1,3],[0,2],[1,4],[1,2],[0,5],[1,4],[0,3],[1,0],[0,0],[1,3]],"lead":30,"deploys":10,"code":116},{"start":[2,1,1,3,0,4,23,0,3,0,0,4,0,7],"moves":[[0,1],[1,1],[0,2],[1,3],[0,5],[1,4],[0,2],[1,2],[0,0],[1,1],[0,-6],[0,2],[1,5],[1,0],[0,-5],[0,-3],[0,-1]],"lead":-3,"deploys":7,"code":46}]}</script>
+        </section>
+          <section class="details" aria-labelledby="sol-2026-5">
+          <div class="sec-head"><h3 id="sol-2026-5">Solution</h3><p>Folded until you open it, so you can think first.</p></div>
+          <div class="detail-bar" role="group" aria-label="Solution">
+            <button class="detail-btn" type="button" aria-expanded="false" aria-controls="d-2026-5-0">The idea</button>
+            <button class="detail-btn" type="button" aria-expanded="false" aria-controls="d-2026-5-1">Three layers</button>
+            <button class="detail-btn" type="button" aria-expanded="false" aria-controls="d-2026-5-2">The country</button>
+            <button class="detail-btn" type="button" aria-expanded="false" aria-controls="d-2026-5-3">Answer</button>
+            <button class="detail-btn" type="button" aria-expanded="false" aria-controls="d-2026-5-4">Code</button>
+          </div>
+          <div class="detail-panel prose" id="d-2026-5-0" hidden><p>There is no opponent to outguess, since the rival only follows its list. So this isn&#39;t minimax but a one-player search: try every sector at each of our turns and keep the best result. Two things make it fast:</p>
+<ul>
+<li><strong>Memoisation.</strong> Different move orders often reach the same position. The best result from a position depends only on the 14 numbers on the board and which rival command comes next, so each one is solved once. The positions are packed into two numbers and kept in a small hash table of their own, which is several times faster than string keys in a <code>Map</code>.</li>
+<li><strong>Branch and bound.</strong> The rival&#39;s battery never shrinks, so from any position our lead can end at most at 48 − 2 × its battery. Every search call gets the best score found so far as a bar to clear and gives up as soon as that ceiling is below it. The memo notes whether a value is exact or only such an upper bound. Trying slipstream moves first finds good lines early, which keeps the bar high.</li>
+</ul>
+<p>Lead and deploys go into one score, lead × 256 − deploys, so a single comparison applies both rules. With all of this, the 1,398 stints take about 25 seconds; without the bound it was more than a minute and a half.</p>
+</div>
+          <div class="detail-panel prose" id="d-2026-5-1" hidden><p>The 1,398 characters are not the answer but a short <strong>Python program</strong>. It base85-decodes one long number and peels 123 new stints off it in mixed radix (sectors in base 11, the rival&#39;s battery in base 49, commands in base 6). Played the same way, those 123 stints spell one line of <strong>JavaScript</strong>: XOR 14 hex bytes with <code>&#39;SECRET_KEY&#39;.toUpperCase()</code>, cycling over its first five letters. With the literal <code>SECRET_KEY</code> the result is gibberish. The riddle says solving it &quot;will be your KEY&quot;, and the five letters of <code>SPAIN</code> turn the bytes into <code>MAX VERSTAPPEN</code>.</p>
+<p>The solution doesn&#39;t run either program; it reads the numbers out of them (the base85 text, the radices, the hex bytes) and does what they would do.</p>
+</div>
+          <div class="detail-panel prose" id="d-2026-5-2" hidden><p>Two Formula 1 winners raised here: one with two titles in blue and yellow (Fernando Alonso with Renault), the other a winner in red, known as the &quot;smooth operator&quot; (Carlos Sainz with Ferrari). Add the circuits of Montmeló and Jerez and the land is <strong>Spain</strong>. Fittingly, Max Verstappen won his very first Grand Prix at Montmeló in 2016.</p>
+</div>
+          <div class="detail-panel prose" id="d-2026-5-3" hidden><p class="answer-line">MAX VERSTAPPEN<span>Country: Spain</span></p><p><strong>MAX VERSTAPPEN</strong>, unlocked with the key <strong>SPAIN</strong>.</p>
+</div>
+          <div class="detail-panel prose" id="d-2026-5-4" hidden><p class="vis-note"><code>solution.ts</code> · 239 lines of TypeScript. It reads the input file and prints the answer.</p>
+          <pre class="code code-full"><code><span class="tk-com">// CoderGames 2026, task 5: the final undercut. Every line is a stint of Kalah (mancala with six</span>
+<span class="tk-com">// pits and a store per side) against a rival whose moves are fixed in advance. The rival only</span>
+<span class="tk-com">// reacts by skipping commands that point at an empty sector, so there is no opponent to outguess:</span>
+<span class="tk-com">// it is a one-player search. Depth-first search over our choices, memoised on the position and</span>
+<span class="tk-com">// the next rival command, finds the largest lead and, among those, the fewest deploys.</span>
+<span class="tk-com">// Each stint gives ((lead + 48) * 5 + 11 * deploys) mod 128, an ASCII code.</span>
+<span class="tk-com">// The message comes in three layers. The 1,398 stints of the input spell a Python program that</span>
+<span class="tk-com">// unpacks 123 new stints; those spell one line of JavaScript that XORs a few bytes with a key,</span>
+<span class="tk-com">// 'SECRET_KEY', which is the answer to the riddle: the country, SPAIN. Both programs are only</span>
+<span class="tk-com">// read here, not run: the solution does what they would do.</span>
+<span class="tk-kw">import</span> { readFileSync } <span class="tk-kw">from</span> <span class="tk-str">'node:fs'</span>
+
+<span class="tk-kw">const</span> COUNTRY = <span class="tk-str">'Spain'</span>
+
+<span class="tk-com">// A position is 14 numbers: rival sectors 0-5, rival battery, our sectors 0-5, our battery.</span>
+<span class="tk-kw">const</span> RB = <span class="tk-num">6</span>
+<span class="tk-kw">const</span> YB = <span class="tk-num">13</span>
+<span class="tk-com">// Each team's loop as indices into the position: own sectors, own battery, the other sectors.</span>
+<span class="tk-kw">const</span> LOOP = [
+  [<span class="tk-num">0</span>, <span class="tk-num">1</span>, <span class="tk-num">2</span>, <span class="tk-num">3</span>, <span class="tk-num">4</span>, <span class="tk-num">5</span>, <span class="tk-num">6</span>, <span class="tk-num">7</span>, <span class="tk-num">8</span>, <span class="tk-num">9</span>, <span class="tk-num">10</span>, <span class="tk-num">11</span>, <span class="tk-num">12</span>],
+  [<span class="tk-num">7</span>, <span class="tk-num">8</span>, <span class="tk-num">9</span>, <span class="tk-num">10</span>, <span class="tk-num">11</span>, <span class="tk-num">12</span>, <span class="tk-num">13</span>, <span class="tk-num">0</span>, <span class="tk-num">1</span>, <span class="tk-num">2</span>, <span class="tk-num">3</span>, <span class="tk-num">4</span>, <span class="tk-num">5</span>],
+]
+<span class="tk-kw">const</span> NEXT = <span class="tk-num">0</span>
+<span class="tk-kw">const</span> AGAIN = <span class="tk-num">1</span>
+<span class="tk-kw">const</span> OVER = <span class="tk-num">2</span>
+
+<span class="tk-com">// One deploy from sector s by the rival (team 0) or us (team 1), in place. Returns AGAIN when</span>
+<span class="tk-com">// the last unit lands in the mover's battery (slipstream), OVER when the chequered flag falls.</span>
+<span class="tk-kw">function</span> deploy(q: Uint8Array, team: number, s: number): number {
+  <span class="tk-kw">const</span> loop = LOOP[team]!
+  <span class="tk-kw">const</span> own = team * <span class="tk-num">7</span>
+  <span class="tk-kw">const</span> opp = <span class="tk-num">7</span> - own
+  <span class="tk-kw">let</span> units = q[own + s]!
+  q[own + s] = <span class="tk-num">0</span>
+  <span class="tk-kw">let</span> at = s
+  <span class="tk-kw">while</span> (units-- &gt; <span class="tk-num">0</span>) {
+    at = at === <span class="tk-num">12</span> ? <span class="tk-num">0</span> : at + <span class="tk-num">1</span>
+    q[loop[at]!]!++
+  }
+  <span class="tk-com">// Overtake: the last unit landed in one of the mover's empty sectors, opposite a full one.</span>
+  <span class="tk-kw">if</span> (at &lt; <span class="tk-num">6</span> &amp;&amp; q[own + at] === <span class="tk-num">1</span> &amp;&amp; q[opp + <span class="tk-num">5</span> - at]! &gt; <span class="tk-num">0</span>) {
+    q[own + <span class="tk-num">6</span>]! += q[opp + <span class="tk-num">5</span> - at]! + <span class="tk-num">1</span>
+    q[opp + <span class="tk-num">5</span> - at] = <span class="tk-num">0</span>
+    q[own + at] = <span class="tk-num">0</span>
+  }
+  <span class="tk-kw">let</span> rivalLeft = <span class="tk-num">0</span>
+  <span class="tk-kw">let</span> ourLeft = <span class="tk-num">0</span>
+  <span class="tk-kw">for</span> (<span class="tk-kw">let</span> i = <span class="tk-num">0</span>; i &lt; <span class="tk-num">6</span>; i++) {
+    rivalLeft += q[i]!
+    ourLeft += q[<span class="tk-num">7</span> + i]!
+  }
+  <span class="tk-kw">if</span> (rivalLeft === <span class="tk-num">0</span> || ourLeft === <span class="tk-num">0</span>) {
+    <span class="tk-com">// Chequered flag: what is left in the sectors goes into its own team's battery.</span>
+    q[RB]! += rivalLeft
+    q[YB]! += ourLeft
+    q.fill(<span class="tk-num">0</span>, <span class="tk-num">0</span>, <span class="tk-num">6</span>)
+    q.fill(<span class="tk-num">0</span>, <span class="tk-num">7</span>, <span class="tk-num">13</span>)
+    <span class="tk-kw">return</span> OVER
+  }
+  <span class="tk-kw">return</span> at === <span class="tk-num">6</span> ? AGAIN : NEXT
+}
+
+<span class="tk-com">// The memo: an open-addressing hash table keyed by two numbers that pack a position (6 bits per</span>
+<span class="tk-com">// value; our battery is left out, since all values add up to 48) and the next rival command.</span>
+<span class="tk-kw">class</span> Memo {
+  bits = <span class="tk-num">16</span>
+  size = <span class="tk-num">0</span>
+  ka = <span class="tk-kw">new</span> Float64Array(<span class="tk-num">1</span> &lt;&lt; this.bits)
+  kb = <span class="tk-kw">new</span> Float64Array(<span class="tk-num">1</span> &lt;&lt; this.bits)
+  val = <span class="tk-kw">new</span> Int32Array(<span class="tk-num">1</span> &lt;&lt; this.bits)
+  used = <span class="tk-kw">new</span> Uint8Array(<span class="tk-num">1</span> &lt;&lt; this.bits)
+  clear() {
+    <span class="tk-kw">if</span> (this.size) this.used.fill(<span class="tk-num">0</span>)
+    this.size = <span class="tk-num">0</span>
+  }
+  slot(a: number, b: number) {
+    <span class="tk-kw">const</span> mask = (<span class="tk-num">1</span> &lt;&lt; this.bits) - <span class="tk-num">1</span>
+    <span class="tk-kw">const</span> mix = Math.imul(a | <span class="tk-num">0</span>, <span class="tk-num">0</span>x9e3779b1) ^ Math.imul((a / <span class="tk-num">2</span> ** <span class="tk-num">32</span>) | <span class="tk-num">0</span>, <span class="tk-num">0</span>x85ebca6b) ^ Math.imul(b | <span class="tk-num">0</span>, <span class="tk-num">0</span>xc2b2ae35) ^ Math.imul((b / <span class="tk-num">2</span> ** <span class="tk-num">32</span>) | <span class="tk-num">0</span>, <span class="tk-num">0</span>x27d4eb2f)
+    <span class="tk-kw">let</span> h = (mix ^ (mix &gt;&gt;&gt; <span class="tk-num">15</span>)) &amp; mask
+    <span class="tk-kw">while</span> (this.used[h] &amp;&amp; (this.ka[h] !== a || this.kb[h] !== b)) h = (h + <span class="tk-num">1</span>) &amp; mask
+    <span class="tk-kw">return</span> h
+  }
+  get(a: number, b: number): number | <span class="tk-kw">null</span> {
+    <span class="tk-kw">const</span> h = this.slot(a, b)
+    <span class="tk-kw">return</span> this.used[h] ? this.val[h]! : <span class="tk-kw">null</span>
+  }
+  set(a: number, b: number, v: number) {
+    <span class="tk-kw">if</span> (<span class="tk-num">2</span> * (this.size + <span class="tk-num">1</span>) &gt; <span class="tk-num">1</span> &lt;&lt; this.bits) this.grow()
+    <span class="tk-kw">const</span> h = this.slot(a, b)
+    <span class="tk-kw">if</span> (!this.used[h]) this.size++
+    this.used[h] = <span class="tk-num">1</span>
+    this.ka[h] = a
+    this.kb[h] = b
+    this.val[h] = v
+  }
+  grow() {
+    <span class="tk-kw">const</span> { ka, kb, val, used } = this
+    this.bits++
+    this.size = <span class="tk-num">0</span>
+    this.ka = <span class="tk-kw">new</span> Float64Array(<span class="tk-num">1</span> &lt;&lt; this.bits)
+    this.kb = <span class="tk-kw">new</span> Float64Array(<span class="tk-num">1</span> &lt;&lt; this.bits)
+    this.val = <span class="tk-kw">new</span> Int32Array(<span class="tk-num">1</span> &lt;&lt; this.bits)
+    this.used = <span class="tk-kw">new</span> Uint8Array(<span class="tk-num">1</span> &lt;&lt; this.bits)
+    <span class="tk-kw">for</span> (<span class="tk-kw">let</span> i = <span class="tk-num">0</span>; i &lt; used.length; i++) <span class="tk-kw">if</span> (used[i]) this.set(ka[i]!, kb[i]!, val[i]!)
+  }
+}
+<span class="tk-kw">const</span> memo = <span class="tk-kw">new</span> Memo()
+
+<span class="tk-com">// One scratch position per search depth, so no deploy allocates.</span>
+<span class="tk-kw">const</span> pool: Uint8Array[] = []
+<span class="tk-kw">const</span> scratch = (depth: number, <span class="tk-kw">from</span>: Uint8Array) =&gt; {
+  <span class="tk-kw">const</span> q = (pool[depth] ??= <span class="tk-kw">new</span> Uint8Array(<span class="tk-num">14</span>))
+  q.set(<span class="tk-kw">from</span>)
+  <span class="tk-kw">return</span> q
+}
+
+<span class="tk-com">// Results are scored as lead * 256 - deploys: one number that prefers a bigger lead, then fewer</span>
+<span class="tk-com">// deploys (a stint never needs anywhere near 256 deploys).</span>
+<span class="tk-com">//</span>
+<span class="tk-com">// Branch and bound: each search call gets a bar to beat, the best score found so far higher up.</span>
+<span class="tk-com">// The rival's battery never shrinks, so from a position the lead can't end above 48 - 2 * its</span>
+<span class="tk-com">// battery. Lines that can't beat the bar stop early and report only an upper bound; the memo</span>
+<span class="tk-com">// remembers which of its values are exact and which are bounds.</span>
+<span class="tk-kw">function</span> solveStint(start: Uint8Array, cmds: number[]): { lead: number; deploys: number } {
+  memo.clear()
+  <span class="tk-kw">const</span> end = (q: Uint8Array) =&gt; (q[YB]! - q[RB]!) * <span class="tk-num">256</span>
+
+  <span class="tk-com">// The rival plays its next command that still fits; with none left, the stint is over.</span>
+  <span class="tk-kw">function</span> rivalTurn(p: Uint8Array, next: number, depth: number, bar: number): number {
+    <span class="tk-kw">while</span> (next &lt; cmds.length &amp;&amp; p[cmds[next]!] === <span class="tk-num">0</span>) next++
+    <span class="tk-kw">if</span> (next === cmds.length) <span class="tk-kw">return</span> end(p)
+    <span class="tk-kw">const</span> q = scratch(depth, p)
+    <span class="tk-kw">const</span> how = deploy(q, <span class="tk-num">0</span>, cmds[next]!)
+    <span class="tk-kw">return</span> how === OVER ? end(q) : how === AGAIN ? rivalTurn(q, next + <span class="tk-num">1</span>, depth + <span class="tk-num">1</span>, bar) : ourTurn(q, next + <span class="tk-num">1</span>, depth + <span class="tk-num">1</span>, bar)
+  }
+
+  <span class="tk-com">// We try every non-empty sector, slipstreams first, and keep the best continuation. Returns the</span>
+  <span class="tk-com">// exact best score when it beats the bar, otherwise an upper bound that is at most the bar.</span>
+  <span class="tk-kw">function</span> ourTurn(p: Uint8Array, next: number, depth: number, bar: number): number {
+    <span class="tk-kw">const</span> cap = (<span class="tk-num">48</span> - <span class="tk-num">2</span> * p[RB]!) * <span class="tk-num">256</span> - <span class="tk-num">1</span>
+    <span class="tk-kw">if</span> (cap &lt;= bar) <span class="tk-kw">return</span> cap
+    <span class="tk-kw">let</span> a = <span class="tk-num">0</span>
+    <span class="tk-kw">for</span> (<span class="tk-kw">let</span> i = <span class="tk-num">0</span>; i &lt; <span class="tk-num">7</span>; i++) a = a * <span class="tk-num">64</span> + p[i]!
+    <span class="tk-kw">let</span> b = next
+    <span class="tk-kw">for</span> (<span class="tk-kw">let</span> i = <span class="tk-num">7</span>; i &lt; <span class="tk-num">13</span>; i++) b = b * <span class="tk-num">64</span> + p[i]!
+    <span class="tk-kw">const</span> known = memo.get(a, b)
+    <span class="tk-kw">if</span> (known !== <span class="tk-kw">null</span> &amp;&amp; ((known &amp; <span class="tk-num">1</span>) === <span class="tk-num">1</span> || known &gt;&gt; <span class="tk-num">1</span> &lt;= bar)) <span class="tk-kw">return</span> known &gt;&gt; <span class="tk-num">1</span>
+    <span class="tk-kw">let</span> best = -Infinity
+    search: <span class="tk-kw">for</span> (<span class="tk-kw">let</span> pass = <span class="tk-num">0</span>; pass &lt; <span class="tk-num">2</span>; pass++)
+      <span class="tk-kw">for</span> (<span class="tk-kw">let</span> s = <span class="tk-num">0</span>; s &lt; <span class="tk-num">6</span>; s++) {
+        <span class="tk-kw">const</span> units = p[<span class="tk-num">7</span> + s]!
+        <span class="tk-kw">if</span> (units === <span class="tk-num">0</span> || (units === <span class="tk-num">6</span> - s) !== (pass === <span class="tk-num">0</span>)) <span class="tk-kw">continue</span>
+        <span class="tk-kw">const</span> q = scratch(depth, p)
+        <span class="tk-kw">const</span> how = deploy(q, <span class="tk-num">1</span>, s)
+        <span class="tk-kw">const</span> need = Math.max(bar, best) + <span class="tk-num">1</span>
+        <span class="tk-kw">const</span> rest = how === OVER ? end(q) : how === AGAIN ? ourTurn(q, next, depth + <span class="tk-num">1</span>, need) : rivalTurn(q, next, depth + <span class="tk-num">1</span>, need)
+        <span class="tk-kw">if</span> (rest - <span class="tk-num">1</span> &gt; best) best = rest - <span class="tk-num">1</span>
+        <span class="tk-kw">if</span> (best &gt;= cap) <span class="tk-kw">break</span> search
+      }
+    memo.set(a, b, best * <span class="tk-num">2</span> + (best &gt; bar ? <span class="tk-num">1</span> : <span class="tk-num">0</span>))
+    <span class="tk-kw">return</span> best
+  }
+
+  <span class="tk-kw">const</span> score = rivalTurn(start, <span class="tk-num">0</span>, <span class="tk-num">0</span>, -Infinity)
+  <span class="tk-kw">const</span> lead = Math.ceil(score / <span class="tk-num">256</span>)
+  <span class="tk-kw">return</span> { lead, deploys: lead * <span class="tk-num">256</span> - score }
+}
+
+<span class="tk-com">// Plays every stint of a log and returns the telemetry message.</span>
+<span class="tk-kw">function</span> telemetry(log: string[]): string {
+  <span class="tk-kw">let</span> message = <span class="tk-str">''</span>
+  <span class="tk-kw">for</span> (<span class="tk-kw">const</span> line <span class="tk-kw">of</span> log) {
+    <span class="tk-kw">const</span> [rival, you, commands] = line.trim().split(<span class="tk-re">/\s+/</span>) <span class="tk-kw">as</span> [string, string, string]
+    <span class="tk-kw">const</span> start = Uint8Array.<span class="tk-kw">from</span>(<span class="tk-str">`${rival}.${you}`</span>.split(<span class="tk-re">/[./]/</span>).map(Number))
+    <span class="tk-kw">const</span> { lead, deploys } = solveStint(start, [...commands].map(Number))
+    message += String.fromCharCode((((lead + <span class="tk-num">48</span>) * <span class="tk-num">5</span> + <span class="tk-num">11</span> * deploys) % <span class="tk-num">128</span> + <span class="tk-num">128</span>) % <span class="tk-num">128</span>)
+  }
+  <span class="tk-kw">return</span> message
+}
+
+<span class="tk-com">// Python's base64.b85decode: groups of five characters are base-85 numbers of four bytes.</span>
+<span class="tk-kw">function</span> b85decode(text: string): Uint8Array {
+  <span class="tk-kw">const</span> ALPHABET = <span class="tk-str">'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&amp;()*+-;&lt;=&gt;?@^_`{|}~'</span>
+  <span class="tk-kw">const</span> pad = (<span class="tk-num">5</span> - (text.length % <span class="tk-num">5</span>)) % <span class="tk-num">5</span>
+  <span class="tk-kw">const</span> padded = text + <span class="tk-str">'~'</span>.repeat(pad)
+  <span class="tk-kw">const</span> out: number[] = []
+  <span class="tk-kw">for</span> (<span class="tk-kw">let</span> i = <span class="tk-num">0</span>; i &lt; padded.length; i += <span class="tk-num">5</span>) {
+    <span class="tk-kw">let</span> v = <span class="tk-num">0</span>
+    <span class="tk-kw">for</span> (<span class="tk-kw">const</span> c <span class="tk-kw">of</span> padded.slice(i, i + <span class="tk-num">5</span>)) v = v * <span class="tk-num">85</span> + ALPHABET.indexOf(c)
+    out.push((v &gt;&gt;&gt; <span class="tk-num">24</span>) &amp; <span class="tk-num">255</span>, (v &gt;&gt;&gt; <span class="tk-num">16</span>) &amp; <span class="tk-num">255</span>, (v &gt;&gt;&gt; <span class="tk-num">8</span>) &amp; <span class="tk-num">255</span>, v &amp; <span class="tk-num">255</span>)
+  }
+  <span class="tk-kw">return</span> Uint8Array.<span class="tk-kw">from</span>(out.slice(<span class="tk-num">0</span>, out.length - pad))
+}
+
+<span class="tk-com">// Layer 2: the Python program reads one big number and peels stints off it in mixed radix:</span>
+<span class="tk-com">// twelve sectors (base 11), the rival's battery (base 49) and five commands (base 6). Our battery</span>
+<span class="tk-com">// is what is left of the 48 units.</span>
+<span class="tk-kw">function</span> unpackStints(python: string): string[] {
+  <span class="tk-kw">const</span> data = python.match(<span class="tk-re">/b85decode\('([^']+)'\)/</span>)![<span class="tk-num">1</span>]!
+  <span class="tk-kw">const</span> count = Number(python.match(<span class="tk-re">/for _ in\[0\]\*(\d+)/</span>)![<span class="tk-num">1</span>])
+  <span class="tk-kw">const</span> radices = python
+    .match(<span class="tk-re">/for r in([\d[\]*+]+):/</span>)![<span class="tk-num">1</span>]!
+    .split(<span class="tk-str">'+'</span>)
+    .flatMap((term) =&gt; {
+      <span class="tk-kw">const</span> [, r, times] = term.match(<span class="tk-re">/^\[(\d+)\](?:\*(\d+))?$/</span>)!
+      <span class="tk-kw">return</span> Array(Number(times ?? <span class="tk-num">1</span>)).fill(BigInt(r!)) <span class="tk-kw">as</span> bigint[]
+    })
+  <span class="tk-kw">let</span> n = <span class="tk-num">0n</span>
+  <span class="tk-kw">for</span> (<span class="tk-kw">const</span> byte <span class="tk-kw">of</span> b85decode(data)) n = (n &lt;&lt; <span class="tk-num">8n</span>) | BigInt(byte)
+  <span class="tk-kw">const</span> stints: string[] = []
+  <span class="tk-kw">for</span> (<span class="tk-kw">let</span> k = <span class="tk-num">0</span>; k &lt; count; k++) {
+    <span class="tk-kw">const</span> v = radices.map((r) =&gt; {
+      <span class="tk-kw">const</span> d = Number(n % r)
+      n /= r
+      <span class="tk-kw">return</span> d
+    })
+    <span class="tk-kw">const</span> ours = <span class="tk-num">48</span> - v.slice(<span class="tk-num">0</span>, <span class="tk-num">13</span>).reduce((a, b) =&gt; a + b, <span class="tk-num">0</span>)
+    stints.push(<span class="tk-str">`${v.slice(0, 6).join('.')}/${v[12]} ${v.slice(6, 12).join('.')}/${ours} ${v.slice(13).join('')}`</span>)
+  }
+  <span class="tk-kw">return</span> stints
+}
+
+<span class="tk-com">// Layer 3: the JavaScript line XORs hex bytes with the key, cycling through its first few letters.</span>
+<span class="tk-kw">function</span> unlock(js: string, key: string): string {
+  <span class="tk-kw">const</span> hex = js.match(<span class="tk-re">/Buffer\.from\('([0-9a-f]+)','hex'\)/</span>)![<span class="tk-num">1</span>]!
+  <span class="tk-kw">const</span> cycle = Number(js.match(<span class="tk-re">/charCodeAt\(i%(\d+)\)/</span>)![<span class="tk-num">1</span>])
+  <span class="tk-kw">const</span> k = key.toUpperCase()
+  <span class="tk-kw">const</span> bytes = hex.match(<span class="tk-re">/../g</span>)!.map((h, i) =&gt; parseInt(h, <span class="tk-num">16</span>) ^ k.charCodeAt(i % cycle))
+  <span class="tk-kw">return</span> String.fromCharCode(...bytes)
+}
+
+<span class="tk-kw">const</span> log = readFileSync(process.argv[<span class="tk-num">2</span>] ?? <span class="tk-str">'input.txt'</span>, <span class="tk-str">'utf8'</span>).trim().split(<span class="tk-re">/\r?\n/</span>)
+<span class="tk-kw">const</span> python = telemetry(log)
+<span class="tk-kw">if</span> (!python.includes(<span class="tk-str">'b85decode'</span>)) {
+  console.log(python) <span class="tk-com">// a plain message, like the example's &quot;Coder Games&quot;</span>
+} <span class="tk-kw">else</span> {
+  <span class="tk-kw">const</span> js = telemetry(unpackStints(python))
+  console.log(unlock(js, COUNTRY))
+}</code></pre></div>
+        </section>
         </div>
         <nav class="pager" aria-label="More tasks">
-          <a href="#2026-4">← Task 4</a>
+          <a href="#2026-4">← The double-cross pit wall</a>
           <span></span>
         </nav>
         <footer class="task-foot">
-          
-          <p class="task-links"><a href="https://github.com/mazsola739/rika-codergames/tree/main/tasks/2026/05-task-5" target="_blank" rel="noopener">Task folder on GitHub</a></p>
+          <ul class="chips" aria-label="Topics"><li>search</li><li>memoisation</li><li>branch and bound</li><li>mancala</li><li>decoding</li></ul>
+          <p class="task-links"><a href="https://github.com/mazsola739/rika-codergames/tree/main/tasks/2026/05-final-undercut" target="_blank" rel="noopener">Task folder on GitHub</a></p>
         </footer>
       </article>
   </section><section class="view wrap" id="v-2025" data-edition="2025" data-first="2025-1" aria-label="CoderGames 2025" hidden>
@@ -5766,7 +6185,7 @@ console.log(floors.join(<span class="tk-str">', '</span>))</code></pre></div>
           <li><a href="https://codergames.deutschetelekomitsolutions.sk/history-2020" target="_blank" rel="noopener">CoderGames 2020</a> <span>2020 · Logic puzzles and first algorithms</span></li>
         </ul>
         <h3>How it’s built and checked</h3>
-        <p>Every task has its own folder with the write-up, a standalone <code>solution.ts</code> that reads the input file and prints the answer (ready to paste into the submission form), the input and the official answer. <code>npm test</code> runs all 37 of them and compares the output with the official answer. When several answers are equally correct, like a different but equally short path, the task gets its own <code>check.ts</code> (12 tasks) that validates the answer instead of comparing text.</p>
+        <p>Every task has its own folder with the write-up, a standalone <code>solution.ts</code> that reads the input file and prints the answer (ready to paste into the submission form), the input and the official answer. <code>npm test</code> runs all 39 of them and compares the output with the official answer. When several answers are equally correct, like a different but equally short path, the task gets its own <code>check.ts</code> (12 tasks) that validates the answer instead of comparing text.</p>
         <p>The visualisations are plain JavaScript with SVG or canvas, no framework: each task folder has a <code>visual.js</code> that runs in the browser and a <code>visual.ts</code> that prepares its data from the real input at build time. The playground runs your <code>solve(input)</code> in a Web Worker and compares its output with the solution’s. Difficulty is my own 1–5 rating. The code is on <a href="https://github.com/mazsola739/rika-codergames" target="_blank" rel="noopener">GitHub</a>.</p>
         <h3>Mistakes found in the official material</h3>
         <ul class="findings">
@@ -5781,12 +6200,31 @@ console.log(floors.join(<span class="tk-str">', '</span>))</code></pre></div>
       </div>
     </div>
   </section>
+  <!-- Like the footers of my other project pages: years and stack, a joke line, then the links. -->
   <footer class="site-foot">
     <div class="wrap">
-      <p><b>© 2026 <a href="https://github.com/mazsola739" target="_blank" rel="noopener">mazsola739</a></b> · Task statements summarised in my own words; <a href="#about">sources</a></p>
-      <p><a href="https://mazsola739.github.io/mazsola739/" target="_blank" rel="noopener">mazsola739</a> · Not an official Telekom page.</p>
+      <p>2020–2026 · TypeScript, Node.js, Canvas</p>
+      <p>Seven years of puzzles, one bug the organisers missed in 93 maps out of 103, and no prize for finding it.</p>
+      <p class="foot-note">Task statements summarised in my own words (<a href="#about">sources</a>). Not an official Telekom page.</p>
+      <div><a href="https://mazsola739.github.io/mazsola739/" target="_blank" rel="noopener">Portfolio</a> · <a href="https://github.com/mazsola739/rika-codergames" target="_blank" rel="noopener">GitHub</a> · <button type="button" class="linkbtn" id="contactOpen">Contact me</button></div>
     </div>
   </footer>
+  <dialog id="contact" class="contact" aria-labelledby="contactTitle">
+    <button type="button" class="contact-close" id="contactClose" aria-label="Close">&times;</button>
+    <h2 id="contactTitle">Drop me a line</h2>
+    <p class="lead">A question, an idea or just a hello – my inbox isn't picky.</p>
+    <form id="contactForm" data-sending="Sending…" data-send="Send message" data-sent="Thank you! Your message is on its way, I'll write back soon." data-failed="Sorry, the message couldn't be sent. Please try again a bit later.">
+      <label>Name <input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>E-mail <input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+      <label>Message <textarea name="message" required maxlength="5000"></textarea></label>
+      <input class="botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="send-row">
+        <p class="status" id="contactStatus" role="status"></p>
+        <button type="submit" class="pill send" id="contactSend">Send message</button>
+      </div>
+      <p class="small">Your message reaches me through Web3Forms. I only use your name and e-mail address to reply.</p>
+    </form>
+  </dialog>
 </main>
 <script>
 // Small toolkit shared by every task visualisation: element helpers, a step player, segmented
@@ -6356,6 +6794,302 @@ CG.visual("2026-3", (root, { n, edges }, { h, s, player, stats, hue }) => {
   const p = player({ count: order.length + 1, render, interval: 220, label: (k) => (k === 0 ? CG.t("Only node 1 has a path (itself).", "Csak az 1-es csúcsnak van útja (saját maga).") : CG.t(`Node ${order[k - 1]} passes its ${countsAfter(k - 1)[order[k - 1]].toLocaleString("en-US")} paths along ${out[order[k - 1]].length} edges.`, `${order[k - 1]}. csúcs továbbadja ${countsAfter(k - 1)[order[k - 1]].toLocaleString("hu-HU")} útját ${out[order[k - 1]].length} élen.`)) });
   root.append(tiles, h("div", { class: "vis-frame" }, svg), p.el, h("p", { class: "vis-note", text: CG.t("Hover a node to see its count.", "Vidd az egeret egy csúcs fölé, és látod a darabszámát.") }));
   p.set(order.length);
+});
+
+// ----- visualisation 2026-4 -----
+CG.visual("2026-4", (root, d, { h, s, scale, stats, segmented, fmt, button }) => {
+  const { x0, x1, y0, y1, nx, ny } = d.grid;
+  const W = 640;
+  const H = 400;
+  const M = { l: 52, r: 12, t: 12, b: 36 };
+  const x = scale(x0, x1, M.l, W - M.r);
+  const y = scale(y0, y1, H - M.b, M.t);
+  const cw = (W - M.l - M.r) / nx;
+  const ch = (H - M.t - M.b) / ny;
+  const svg = s("svg", { class: "vis-svg", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": CG.t("Pit stops by slowest wheel and raw time", "Boxkiállások a leglassabb kerék és a nyers idő szerint") });
+  for (let v = 1000; v <= x1; v += 1000) {
+    svg.append(s("line", { x1: x(v), x2: x(v), y1: M.t, y2: H - M.b, class: "s-line" }));
+    svg.append(s("text", { x: x(v), y: H - M.b + 16, "text-anchor": "middle", class: "t-label", "font-size": 11, text: fmt(v) }));
+  }
+  for (let v = 3000; v <= y1; v += 1000) {
+    svg.append(s("line", { x1: M.l, x2: W - M.r, y1: y(v), y2: y(v), class: "s-line" }));
+    svg.append(s("text", { x: M.l - 6, y: y(v) + 4, "text-anchor": "end", class: "t-label", "font-size": 11, text: fmt(v) }));
+  }
+  svg.append(s("text", { x: W - M.r, y: H - 4, "text-anchor": "end", class: "t-label", "font-size": 11, text: CG.t("slowest wheel (ms) →", "leglassabb kerék (ms) →") }));
+  svg.append(s("text", { x: 4, y: M.t + 2, class: "t-label", "font-size": 11, transform: `rotate(-90 4 ${M.t + 2})`, "text-anchor": "end", dy: 10, text: CG.t("← raw time (ms)", "← nyers idő (ms)") }));
+  const cells = s("g", {});
+  svg.append(cells);
+  // raw time = slowest wheel: below this line the car would leave before its last wheel is done
+  svg.append(s("line", { x1: x(y0), y1: y(y0), x2: x(x1), y2: y(x1), class: "s-fg", "stroke-dasharray": "6 4", "stroke-width": 1.5 }));
+  svg.append(s("text", { x: x(4300), y: y(4300) + 22, class: "t-label", "font-size": 11, "text-anchor": "middle", text: CG.t("leaves too early", "túl korán indul") }));
+  const ring = s("circle", { r: 9, fill: "none", class: "s-accent", "stroke-width": 2.5 });
+  svg.append(ring);
+
+  function drawMap(which) {
+    const counts = which === "ok" ? d.ok : d.bad;
+    const max = Math.max(...counts);
+    cells.textContent = "";
+    counts.forEach((c, i) => {
+      if (!c) return;
+      const cx = i % nx;
+      const cy = Math.floor(i / nx);
+      cells.append(
+        s("rect", { x: M.l + cx * cw, y: H - M.b - (cy + 1) * ch, width: cw + 0.3, height: ch + 0.3, class: which === "ok" ? "f-accent" : "f-muted", "fill-opacity": (0.15 + 0.85 * Math.log(c + 1) / Math.log(max + 1)).toFixed(2) }, s("title", { text: CG.t(`${c} stop${c === 1 ? "" : "s"}`, `${c} kiállás`) })),
+      );
+    });
+  }
+
+  // ----- the leaderboard and its rules -----
+  const RULES = [
+    ["status", CG.t("Status must be OK", "Csak OK állapot")],
+    ["range", CG.t("Wheels 0–5,000 ms", "Kerekek 0–5000 ms")],
+    ["slowest", CG.t("Release after the slowest wheel", "Indulás a leglassabb kerék után")],
+    ["penalty", CG.t("Add the penalty", "Büntetés hozzáadása")],
+    ["tie", CG.t("Slowest wheel breaks ties", "Holtversenyben a leglassabb kerék dönt")],
+  ];
+  const on = Object.fromEntries(RULES.map(([k]) => [k, true]));
+  const STATUS = ["OK", "SENSOR_ERROR", "UNSAFE_RELEASE"];
+  const rank = () =>
+    d.top
+      .filter(([, , , raw, , slowest, fastest, status, inRange]) => (!on.status || status === 0) && (!on.range || inRange) && raw >= (on.slowest ? slowest : fastest))
+      .map((r) => ({ r, adjusted: r[3] + (on.penalty ? r[4] : 0) }))
+      .sort((a, b) => a.adjusted - b.adjusted || (on.tie ? a.r[5] - b.r[5] : 0) || a.r[1] - b.r[1] || a.r[0] - b.r[0])
+      .slice(0, 8);
+  const correctWinner = (() => {
+    const best = rank()[0].r;
+    ring.setAttribute("cx", x(best[5]));
+    ring.setAttribute("cy", y(best[3]));
+    ring.append(s("title", { text: CG.t(`The best stop: ${best[0]}`, `A legjobb kiállás: ${best[0]}`) }));
+    return best[0];
+  })();
+  const body = h("tbody", {});
+  const note = h("p", { class: "vis-note" });
+  function drawTable() {
+    body.textContent = "";
+    const list = rank();
+    list.forEach(({ r, adjusted }, i) => {
+      const [stop, car, lap, raw, pen, slowest, , status, inRange] = r;
+      const flag = status !== 0 ? STATUS[status] : !inRange ? CG.t("wheel out of range", "kerék tartományon kívül") : "";
+      body.append(
+        h(
+          "tr",
+          { style: stop === correctWinner ? { fontWeight: "600", color: "var(--accent-text)" } : {} },
+          h("td", { class: "num", text: String(i + 1) }),
+          h("td", { class: "num", text: String(stop) }),
+          h("td", { class: "num", text: String(car) }),
+          h("td", { class: "num", text: String(lap) }),
+          h("td", { class: "num", text: fmt(raw) }),
+          h("td", { class: "num", text: pen ? `+${fmt(pen)}` : "" }),
+          h("td", { class: "num", text: fmt(slowest) }),
+          h("td", { class: "num", text: fmt(adjusted) }),
+          h("td", { class: "vis-mono", text: flag }),
+        ),
+      );
+    });
+    const all = RULES.every(([k]) => on[k]);
+    note.textContent = all
+      ? CG.t(`All rules on: stop ${correctWinner} wins, the official answer.`, `Minden szabály be van kapcsolva: a ${correctWinner}-es kiállás nyer, ez a hivatalos válasz.`)
+      : list[0].r[0] === correctWinner
+        ? CG.t("Still the same winner: in this input the fastest stop of all is also a clean one. The rest of the table moves, though.", "A győztes ugyanaz: ebben a bemenetben a leggyorsabb kiállás egyben tiszta is. A táblázat többi része viszont mozog.")
+        : CG.t(`With these rules stop ${list[0].r[0]} would win instead of ${correctWinner}.`, `Ezekkel a szabályokkal a ${list[0].r[0]}-es kiállás nyerne a ${correctWinner}-es helyett.`);
+  }
+  const toggles = h(
+    "div",
+    { class: "vis-row" },
+    RULES.map(([k, label]) => {
+      const b = button(label, { "aria-pressed": "true" });
+      b.addEventListener("click", () => {
+        on[k] = !on[k];
+        b.setAttribute("aria-pressed", String(on[k]));
+        drawTable();
+      });
+      return b;
+    }),
+  );
+  const heads = CG.t(["#", "Stop", "Car", "Lap", "Raw", "Penalty", "Slowest", "Adjusted", ""], ["#", "Kiállás", "Autó", "Kör", "Nyers", "Büntetés", "Leglassabb", "Korrigált", ""]);
+  const table = h("div", { class: "tablewrap" }, h("table", { class: "vis-table" }, h("thead", {}, h("tr", {}, heads.map((t, i) => h("th", { class: i > 0 && i < 8 ? "num" : undefined, text: t })))), body));
+
+  const c = d.counts;
+  root.append(
+    stats([
+      [CG.t("Stops", "Kiállások"), fmt(c.rows)],
+      [CG.t("Sensor error", "Szenzorhiba"), fmt(c.sensor)],
+      [CG.t("Unsafe release", "Veszélyes elengedés"), fmt(c.unsafe)],
+      [CG.t("Wheel out of range", "Kerék tartományon kívül"), fmt(c.range)],
+      [CG.t("Left too early", "Túl korán indult"), fmt(c.early)],
+    ]),
+    segmented(
+      [
+        { value: "ok", label: CG.t("Valid status", "Érvényes állapot") },
+        { value: "bad", label: CG.t("Sensor error or unsafe release", "Szenzorhiba vagy veszélyes elengedés") },
+      ],
+      drawMap,
+      "ok",
+      CG.t("Which stops to show", "Mely kiállások látszanak"),
+    ),
+    h("div", { class: "vis-frame" }, svg),
+    toggles,
+    table,
+    note,
+  );
+  drawMap("ok");
+  drawTable();
+});
+
+// ----- visualisation 2026-5 -----
+CG.visual("2026-5", (root, d, { h, s, stats, player, segmented, button }) => {
+  const LOOP = [
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    [7, 8, 9, 10, 11, 12, 13, 0, 1, 2, 3, 4, 5],
+  ];
+  // One deploy, as in the solution; also reports where the last unit landed and what happened.
+  function deploy(p, team, sector) {
+    const q = p.slice();
+    const own = team * 7;
+    const opp = 7 - own;
+    let units = q[own + sector];
+    q[own + sector] = 0;
+    let at = sector;
+    while (units-- > 0) {
+      at = (at + 1) % 13;
+      q[LOOP[team][at]]++;
+    }
+    const last = LOOP[team][at];
+    let event = at === 6 ? "slipstream" : "";
+    let taken = -1;
+    if (at < 6 && q[own + at] === 1 && q[opp + 5 - at] > 0) {
+      taken = opp + 5 - at;
+      event = "overtake";
+      q[own + 6] += q[taken] + 1;
+      q[taken] = 0;
+      q[own + at] = 0;
+    }
+    const left = (side) => q.slice(side, side + 6).reduce((a, b) => a + b, 0);
+    const r = left(0);
+    const y = left(7);
+    if (r === 0 || y === 0) {
+      q[6] += r;
+      q[13] += y;
+      for (let i = 0; i < 6; i++) q[i] = q[7 + i] = 0;
+      event = event ? event + "+flag" : "flag";
+    }
+    return { q, last, taken, event };
+  }
+
+  // ----- the board: rival sectors right to left on top, ours left to right below -----
+  const W = 640;
+  const H = 230;
+  const PW = 66;
+  const GAP = 8;
+  const X0 = 96;
+  const pos = [];
+  for (let i = 0; i < 6; i++) pos[i] = [X0 + (5 - i) * (PW + GAP), 24]; // rival sector i
+  pos[6] = [16, 24]; // rival battery, left
+  for (let i = 0; i < 6; i++) pos[7 + i] = [X0 + i * (PW + GAP), 124]; // our sector i
+  pos[13] = [X0 + 6 * (PW + GAP) + 4, 24]; // our battery, right
+  const svg = s("svg", { class: "vis-svg", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": CG.t("The circuit: twelve sectors and two batteries", "A pálya: tizenkét szektor és két akkumulátor") });
+  const boxes = [];
+  const nums = [];
+  for (let k = 0; k < 14; k++) {
+    const battery = k === 6 || k === 13;
+    const [x, y] = pos[k];
+    const w = battery ? 72 : PW;
+    const hgt = battery ? 182 : 82;
+    const rect = s("rect", { x, y, width: w, height: hgt, rx: 10, class: "f-cell", stroke: "var(--line)", "stroke-width": 1.5 });
+    const num = s("text", { x: x + w / 2, y: y + hgt / 2 + 9, "text-anchor": "middle", "font-size": battery ? 30 : 24, "font-weight": 600, class: "f-fg", text: "" });
+    const tag = s("text", {
+      x: x + w / 2,
+      y: battery ? y + 18 : k < 6 ? y - 6 : y + hgt + 16,
+      "text-anchor": "middle",
+      "font-size": 11,
+      class: "t-label",
+      text: battery ? (k === 6 ? CG.t("rival", "ellenfél") : CG.t("us", "mi")) : String(k % 7),
+    });
+    svg.append(rect, num, tag);
+    boxes.push(rect);
+    nums.push(num);
+  }
+
+  const stintStats = stats([[CG.t("Rival battery", "Ellenfél akku"), ""], [CG.t("Our battery", "Saját akku"), ""], [CG.t("Our deploys", "Bevetéseink"), ""], [CG.t("Telemetry", "Telemetria"), ""]]);
+  const letters = h("div", { class: "vis-row", style: { gap: "4px" } });
+  const status = h("p", { class: "vis-note" });
+  let stint = null;
+  let states = [];
+  const show = (c) => (c === "\n" ? "↵" : c === " " ? "␣" : c);
+
+  function describe(k) {
+    if (k === 0) return CG.t("The start of the stint. The rival moves first.", "A szakasz kezdete. Az ellenfél kezd.");
+    const [who, sector] = stint.moves[k - 1];
+    const { event } = states[k];
+    if (who === 0 && sector < 0) return CG.t(`Rival command ${-1 - sector}: that sector is empty, skipped.`, `Az ellenfél ${-1 - sector}-es parancsa: az a szektor üres, kimarad.`);
+    const head = who === 0 ? CG.t(`Rival command ${sector}`, `Az ellenfél ${sector}-es parancsa`) : CG.t(`We deploy sector ${sector}`, `Bevetjük a ${sector}-es szektort`);
+    const parts = [];
+    if (event.includes("slipstream")) parts.push(CG.t("slipstream, the same team goes again", "szélárnyék, ugyanaz a csapat jön újra"));
+    if (event.includes("overtake")) parts.push(CG.t("overtake", "előzés"));
+    if (event.includes("flag")) parts.push(CG.t("chequered flag", "kockás zászló"));
+    return head + (parts.length ? ": " + parts.join(", ") : "") + ".";
+  }
+
+  function render(k) {
+    const { q, last, taken, mover } = states[k];
+    for (let i = 0; i < 14; i++) {
+      nums[i].textContent = String(q[i]);
+      const box = boxes[i];
+      box.setAttribute("class", i === mover ? "f-accent" : "f-cell");
+      box.setAttribute("fill-opacity", i === mover ? 0.25 : 1);
+      box.setAttribute("stroke", i === last ? "var(--accent)" : i === taken ? "var(--bad)" : "var(--line)");
+      box.setAttribute("stroke-width", i === last || i === taken ? 3.5 : 1.5);
+    }
+    const ours = stint.moves.slice(0, k).filter(([w]) => w === 1).length;
+    stintStats.set(0, String(q[6]));
+    stintStats.set(1, String(q[13]));
+    stintStats.set(2, String(ours));
+    stintStats.set(3, k === states.length - 1 ? `${stint.code} = ${show(String.fromCharCode(stint.code))}` : "…");
+  }
+  const p = player({ count: 1, render: (k) => states.length && render(k), interval: 700, label: (k) => (states.length ? describe(k) : "") });
+
+  function pick(list, i) {
+    stint = list[i];
+    states = [{ q: stint.start, last: -1, taken: -1, mover: -1, event: "" }];
+    for (const [who, sector] of stint.moves) {
+      const prev = states[states.length - 1].q;
+      if (sector < 0) states.push({ q: prev, last: -1, taken: -1, mover: -1, event: "skip" });
+      else states.push({ ...deploy(prev, who, sector), mover: who * 7 + sector });
+    }
+    [...letters.children].forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+    const total = (stint.lead + 48) * 5 + 11 * stint.deploys;
+    const ch = show(String.fromCharCode(stint.code));
+    status.textContent = CG.t(
+      `Best line: lead ${stint.lead} with ${stint.deploys} deploys. (${stint.lead} + 48) × 5 + 11 × ${stint.deploys} = ${total}, and ${total} mod 128 = ${stint.code}, the character “${ch}”.`,
+      `A legjobb játék: ${stint.lead} előny ${stint.deploys} bevetéssel. (${stint.lead} + 48) × 5 + 11 × ${stint.deploys} = ${total}, ennek 128-as maradéka ${stint.code}, a „${ch}” karakter.`,
+    );
+    p.reset(states.length);
+  }
+
+  function useSet(name) {
+    const list = d[name];
+    letters.textContent = "";
+    list.forEach((st, i) => letters.append(button(show(String.fromCharCode(st.code)), { class: "vis-btn vis-mono", "aria-pressed": "false", "aria-label": CG.t(`Stint ${i + 1}`, `${i + 1}. szakasz`), onclick: () => pick(list, i) })));
+    pick(list, 0);
+  }
+
+  root.append(
+    segmented(
+      [
+        { value: "example", label: CG.t("The example: “Coder Games”", "A példa: „Coder Games”") },
+        { value: "input", label: CG.t(`The input: first ${d.input.length} stints`, `A bemenet: az első ${d.input.length} szakasz`) },
+      ],
+      useSet,
+      "example",
+      CG.t("Which stints", "Mely szakaszok"),
+    ),
+    letters,
+    stintStats,
+    h("div", { class: "vis-frame" }, svg),
+    p.el,
+    status,
+  );
+  useSet("example");
 });
 
 // ----- visualisation 2025-1 -----
@@ -8702,6 +9436,40 @@ CG.visual("2020-5", (root, _, { h, s, slider, stats, scale, segmented }) => {
   window.addEventListener("hashchange", route);
   route();
 })();
+
+
+/* Contact me: Web3Forms (https://web3forms.com) sends the message to me by e-mail. The key is
+   public: it can only send messages to my own inbox. The same form is on my other project pages. */
+;(() => {
+  const contact = document.getElementById('contact')
+  const form = document.getElementById('contactForm')
+  if (!contact || !form) return
+  const send = document.getElementById('contactSend')
+  const status = document.getElementById('contactStatus')
+  document.getElementById('contactOpen').addEventListener('click', () => { status.textContent = ''; contact.showModal() })
+  document.getElementById('contactClose').addEventListener('click', () => contact.close())
+  contact.addEventListener('click', (e) => { if (e.target === contact) contact.close() })
+  form.addEventListener('submit', (e) => {
+    e.preventDefault()
+    const msg = Object.fromEntries(new FormData(form))
+    msg.access_key = '8674bf2a-c248-426a-aed4-379fa983cb34'
+    msg.subject = 'CoderGames Solutions: a message from ' + msg.name
+    msg.from_name = 'CoderGames Solutions contact form'
+    send.disabled = true
+    send.textContent = form.dataset.sending
+    status.textContent = ''
+    const failed = () => { status.textContent = form.dataset.failed }
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(msg),
+    })
+      .then((r) => r.json())
+      .then((res) => { if (res.success) { form.reset(); status.textContent = form.dataset.sent } else failed() })
+      .catch(failed)
+      .finally(() => { send.disabled = false; send.textContent = form.dataset.send })
+  })
+})()
 
 // The playground: "Solve it yourself" hides the spoilers on a task page (answer, visualisation,
 // write-up, code) and shows the task, its real input and an editor. The visitor's solve(input)

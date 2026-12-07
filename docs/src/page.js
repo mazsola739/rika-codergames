@@ -325,3 +325,37 @@
   window.addEventListener("hashchange", route);
   route();
 })();
+
+
+/* Contact me: Web3Forms (https://web3forms.com) sends the message to me by e-mail. The key is
+   public: it can only send messages to my own inbox. The same form is on my other project pages. */
+;(() => {
+  const contact = document.getElementById('contact')
+  const form = document.getElementById('contactForm')
+  if (!contact || !form) return
+  const send = document.getElementById('contactSend')
+  const status = document.getElementById('contactStatus')
+  document.getElementById('contactOpen').addEventListener('click', () => { status.textContent = ''; contact.showModal() })
+  document.getElementById('contactClose').addEventListener('click', () => contact.close())
+  contact.addEventListener('click', (e) => { if (e.target === contact) contact.close() })
+  form.addEventListener('submit', (e) => {
+    e.preventDefault()
+    const msg = Object.fromEntries(new FormData(form))
+    msg.access_key = '8674bf2a-c248-426a-aed4-379fa983cb34'
+    msg.subject = 'CoderGames Solutions: a message from ' + msg.name
+    msg.from_name = 'CoderGames Solutions contact form'
+    send.disabled = true
+    send.textContent = form.dataset.sending
+    status.textContent = ''
+    const failed = () => { status.textContent = form.dataset.failed }
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(msg),
+    })
+      .then((r) => r.json())
+      .then((res) => { if (res.success) { form.reset(); status.textContent = form.dataset.sent } else failed() })
+      .catch(failed)
+      .finally(() => { send.disabled = false; send.textContent = form.dataset.send })
+  })
+})()

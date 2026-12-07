@@ -1,0 +1,27 @@
+{
+  "number": 4,
+  "title": "The double-cross pit wall",
+  "original": "The Double-Cross Pit Wall",
+  "summary": "Repair a broken pit-stop analyser and find the fastest valid stop of the race.",
+  "result": "Stop 49935: car 63, lap 68, 2,259 ms",
+  "difficulty": 1,
+  "topics": [
+    "parsing",
+    "validation",
+    "tie-breaks",
+    "debugging"
+  ],
+  "country": "Slovakia",
+  "hu": {
+    "title": "A kettős kereszt a boxfalon",
+    "summary": "Javíts meg egy hibás boxkiállás-elemzőt, és keresd meg a verseny leggyorsabb érvényes kiállását.",
+    "result": "49935-ös boxkiállás: 63-as autó, 68. kör, 2259 ms",
+    "topics": [
+      "elemzés",
+      "érvényesítés",
+      "holtverseny-szabályok",
+      "hibakeresés"
+    ],
+    "country": "Szlovákia"
+  }
+}

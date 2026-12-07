@@ -1,0 +1,30 @@
+{
+  "number": 5,
+  "title": "The final undercut",
+  "original": "Coder Games: The Final Undercut",
+  "summary": "Out-plan a rival with fixed moves in 1,398 mancala-style stints, and follow the message through three layers.",
+  "result": "MAX VERSTAPPEN",
+  "difficulty": 5,
+  "topics": [
+    "search",
+    "memoisation",
+    "branch and bound",
+    "mancala",
+    "decoding"
+  ],
+  "country": "Spain",
+  "timeout": 120,
+  "hu": {
+    "title": "Az utolsó undercut",
+    "summary": "Járj túl egy előre megírt lépésekkel játszó ellenfelet 1398 mankalaszerű szakaszban, és kövesd az üzenetet három rétegen át.",
+    "result": "MAX VERSTAPPEN",
+    "topics": [
+      "keresés",
+      "memoizáció",
+      "korlátozás és szétválasztás",
+      "mankala",
+      "dekódolás"
+    ],
+    "country": "Spanyolország"
+  }
+}

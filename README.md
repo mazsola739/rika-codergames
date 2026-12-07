@@ -8,8 +8,7 @@ Each task has a short write-up in my own words (what is asked, the idea that sol
 
 ## Status
 
-- **37 tasks solved** across 8 editions (2020–2026, plus CoderGames for Women 2025). `npm test` checks every one against the official answer.
-- CoderGames 2026 is running this week. Tasks 4 and 5 will be added once they can be read.
+- **39 tasks solved** across 8 editions (2020–2026, plus CoderGames for Women 2025). `npm test` checks every one against the official answer.
 - Five mistakes in the official material turned up along the way:
   - [2022 · Islands and bridges](tasks/2022/05-islands-and-bridges): the official answers are wrong for 93 of 103 maps, because of a Python negative index in the published solution.
   - [2023 · Voyage to Mars](tasks/2023/05-voyage-to-mars): the official packing uses two machines twice.
@@ -26,8 +25,8 @@ Each task has a short write-up in my own words (what is asked, the idea that sol
 | 1 | [Claim a spot](tasks/2026/01-merch-stall) | optimisation, thresholds, brute-force cross-check | Spain |
 | 2 | [The Braille signal](tasks/2026/02-braille-signal) | parsing, bit masks, Braille | Germany |
 | 3 | [From rookie to Formula 1](tasks/2026/03-rookie-to-f1) | graphs, topological order, path counting | Hungary |
-| 4 | [Task 4](tasks/2026/04-task-4) *(coming)* |  |  |
-| 5 | [Task 5](tasks/2026/05-task-5) *(coming)* |  |  |
+| 4 | [The double-cross pit wall](tasks/2026/04-pit-wall) | parsing, validation, tie-breaks, debugging | Slovakia |
+| 5 | [The final undercut](tasks/2026/05-final-undercut) | search, memoisation, branch and bound, mancala, decoding | Spain |
 
 ### [CoderGames 2025](tasks/2025) · Halloween
 
@@ -162,6 +161,10 @@ node --experimental-strip-types tasks/2021/01-maze/solution.ts tasks/2021/01-maz
 2. Write the `README.md`, and add a `visual.js` (plus a `visual.ts` for its caption and data) for the website.
 3. For the Hungarian page: a `README.hu.md` (headings `## A feladat`, `## Az ötlet`, `## Válasz`), a `hu` block in `task.json` and `visual.ts`, and `CG.t("English", "magyar")` around the texts in `visual.js`. Anything missing falls back to English.
 4. Run `npm test -- <edition>/<n>` and `npm run docs`.
+
+## License
+
+The code is [MIT](LICENSE) © 2026 R. Rika. The task statements, inputs and official answers belong to Deutsche Telekom IT Solutions Slovakia.
 
 ---
 

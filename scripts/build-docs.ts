@@ -662,7 +662,7 @@ ${LANG === 'hu' ? '<p class="mt-note" role="note">AI-fordítás, a finomítása 
         'Task statements summarised in my own words (<a href="#about">sources</a>). Not an official Telekom page.',
         'A feladatleírásokat saját szavaimmal foglaltam össze (<a href="#about">források</a>). Nem hivatalos Telekom-oldal.',
       )}</p>
-      <div><a href="https://mazsola739.github.io/mazsola739/" target="_blank" rel="noopener">${tr('Portfolio', 'Portfólió')}</a> · <a href="${REPO}" target="_blank" rel="noopener">GitHub</a> · <button type="button" class="linkbtn" id="contactOpen">${tr('Contact me', 'Írj nekem')}</button></div>
+      <div><a href="https://mazsola739.github.io/mazsola739/" target="_blank" rel="noopener">${tr('Portfolio', 'Portfólió')}</a> · <a href="${REPO}" target="_blank" rel="noopener">GitHub</a> · <a href="https://mazsola739.github.io/mazsola739/support/" target="_blank" rel="noopener">${tr('Sponsor me', 'Támogass')}</a> · <button type="button" class="linkbtn" id="contactOpen">${tr('Contact me', 'Írj nekem')}</button></div>
     </div>
   </footer>
   <dialog id="contact" class="contact" aria-labelledby="contactTitle">

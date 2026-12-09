@@ -162,6 +162,10 @@ node --experimental-strip-types tasks/2021/01-maze/solution.ts tasks/2021/01-maz
 3. For the Hungarian page: a `README.hu.md` (headings `## A feladat`, `## Az ötlet`, `## Válasz`), a `hu` block in `task.json` and `visual.ts`, and `CG.t("English", "magyar")` around the texts in `visual.js`. Anything missing falls back to English.
 4. Run `npm test -- <edition>/<n>` and `npm run docs`.
 
+## Support
+
+If a solution here saved you a long night of puzzling, you can [sponsor me](https://mazsola739.github.io/mazsola739/support/) 🦄 (GitHub Sponsors). Don't panic: no prize required.
+
 ## License
 
 The code is [MIT](LICENSE) © 2026 R. Rika. The task statements, inputs and official answers belong to Deutsche Telekom IT Solutions Slovakia.
